@@ -126,7 +126,7 @@ Software architects and product builders work across disconnected tools. Ideas l
 2. What is the initial generation quota and cost ceiling per user?
 3. Does the evaluation dataset measure diagram correctness by rendering, syntax, or human review?
 4. When are post-MVP document types (functional spec, domain model, ADR, API spec) promoted?
-5. What is the launch criterion beyond the §15 definition of MVP completion?
+5. What is the launch criterion beyond the `product.md` §15 definition of MVP completion?
 
 ## Next Steps
 

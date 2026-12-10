@@ -243,7 +243,7 @@ The system shall let the owner use AI to structure raw notes into the idea brief
 - The result is an editable draft, not a saved version.
 - Nothing is persisted until the owner saves; saving follows FR-010.
 - If a section cannot be inferred, it is returned empty rather than fabricated.
-- Failure is reported per FR-035/FR-034 semantics and never modifies the idea.
+- Failure is reported per FR-034 and PRD §6.9 and never modifies the idea.
 
 ---
 

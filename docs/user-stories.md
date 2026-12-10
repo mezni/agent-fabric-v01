@@ -24,6 +24,7 @@ Acceptance criteria use Given/When/Then and describe observable behavior. A stor
 | **Software Architect** (primary) | Owns projects, generates and approves architecture artifacts. |
 | **AI Architect** (secondary) | Uses System Design templates with AI-specific sections. |
 | **Product Builder** (secondary) | Captures ideas and approves PRDs. |
+| **Visitor** | Unauthenticated user; can register and log in. |
 
 The MVP has one account type. "Owner" refers to the authenticated user regardless of persona.
 
@@ -60,7 +61,7 @@ The MVP has one account type. "Owner" refers to the authenticated user regardles
 | **E5** | Diagrams | US-501…509 | FR-016…019, FR-021, FR-033 | §6.5, §6.7 |
 | **E6** | Generation Platform | US-601…607 | FR-028, FR-029, FR-031, FR-034, FR-035, FR-038 | §6.9 |
 | **E7** | Traceability and Regeneration | US-701…710 | FR-022…027, FR-037 | §6.6, §6.8 |
-| **E8** | Hardening and Accessibility | US-801…806 | NFR-A11Y, NFR-OBS, NFR-COMP | — |
+| **E8** | Hardening and Accessibility | US-801…806 | NFR-A11Y, NFR-OBS, NFR-COMP, NFR-SEC-011, NFR-SEC-012 | — |
 
 ---
 
@@ -251,7 +252,7 @@ The MVP has one account type. "Owner" refers to the authenticated user regardles
 
 **As an** architect **I want** to compare idea versions **so that** I can see what changed.
 
-**Priority:** Must · **Estimate:** 3 · **Traceability:** FR-015/FR-025 (shared compare), FR-010
+**Priority:** Must · **Estimate:** 3 · **Traceability:** FR-025 (shared compare), FR-010
 
 **Acceptance criteria**
 
@@ -439,7 +440,7 @@ The MVP has one account type. "Owner" refers to the authenticated user regardles
 **Acceptance criteria**
 
 - Given a system design (data model section), domain model, or API spec, when I generate an ERD, then an `erDiagram` draft is produced.
-- Given a raw idea with no structured data model, when I request an ERD, then it is rejected as an unsupported source.
+- Given an idea, when I request an ERD, then it is rejected because an approved idea is not a valid ERD source (PRD §5.5).
 - Given success, when I preview, then entities and relationships render.
 
 ### US-505 — Preview and validate a diagram
@@ -813,6 +814,7 @@ The MVP has one account type. "Owner" refers to the authenticated user regardles
 - Job infrastructure (US-601) is a prerequisite for all generation stories.
 - Approving sources (US-305) is a prerequisite for documentation and diagram generation.
 - Conflict handling (US-709) and zero-loss (US-710) must ship with proposals.
+- US-607 (generation limits) lands as configuration in MVP-1, but it can only be exercised end to end once the job infrastructure (US-601) exists.
 
 ## 12. Out of Scope
 

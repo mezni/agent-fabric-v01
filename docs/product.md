@@ -397,12 +397,12 @@ Context, Container, and Component diagrams follow the C4 model conceptually, but
 |---|---|
 | Context | Approved idea, PRD, System Design |
 | Container | System Design, PRD |
-| Component | System Design, Domain Model |
-| Sequence | Functional Specification, System Design, approved idea |
-| Entity Relationship Diagram | System Design, Domain Model, API Specification |
-| Flowchart (post-MVP) | Functional Specification, approved idea |
+| Component | System Design, Domain Model † |
+| Sequence | Functional Specification †, System Design, approved idea |
+| Entity Relationship Diagram | System Design, Domain Model †, API Specification † |
+| Flowchart (post-MVP) | Functional Specification †, approved idea |
 
-Generation requests that reference an unsupported source are rejected before a Generation Job is created.
+**† Post-MVP source.** These document types are not implemented in the MVP (§5.4), so in the MVP the only available sources are the approved idea, the PRD, and the System Design. Generation requests that reference an unsupported source are rejected before a Generation Job is created.
 
 ### Capabilities
 
@@ -1098,7 +1098,9 @@ ArchFlow
 │       │   ├── System Design
 │       │   ├── Functional Specification †
 │       │   ├── Domain Model †
-│       │   └── ADRs †
+│       │   ├── API Specification †
+│       │   ├── ADRs †
+│       │   └── Technical Overview †
 │       │
 │       ├── Diagrams
 │       │   ├── Context

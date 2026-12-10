@@ -151,7 +151,7 @@ Targets are initial engineering goals, not contractual service levels. They are 
 | **NFR-OBS-005** | Product events | Emit events sufficient to compute PRD §10 metrics (creation, approval, generation, proposal, export) | T, M | Must |
 | **NFR-OBS-006** | Alerting | Alerts for error-rate spikes, job failure rate above threshold, provider latency, and queue backlog | M | Must |
 | **NFR-OBS-007** | Log retention | Application logs retained 30 days; audit logs retained 90 days | R | Must |
-| **NFR-OBS-008** | Dashboard | Operator dashboard for health, generation throughput, cost, and quota consumption | R | Should |
+| **NFR-OBS-008** | Dashboard | Operator observability dashboard for health, generation throughput, cost, and quota consumption (distinct from the excluded purpose-built admin UI, PRD §9.8) | R | Should |
 | **NFR-OBS-009** | Privacy in telemetry | Analytics events contain no document content or personal data beyond identifiers | R, S | Must |
 
 ## 9. Compatibility and Operability
