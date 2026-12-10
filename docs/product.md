@@ -399,7 +399,7 @@ Context, Container, and Component diagrams follow the C4 model conceptually, but
 | Container | System Design, PRD |
 | Component | System Design, Domain Model |
 | Sequence | Functional Specification, System Design, approved idea |
-| Entity Relationship Diagram | Domain Model, API Specification |
+| Entity Relationship Diagram | System Design, Domain Model, API Specification |
 | Flowchart (post-MVP) | Functional Specification, approved idea |
 
 Generation requests that reference an unsupported source are rejected before a Generation Job is created.
