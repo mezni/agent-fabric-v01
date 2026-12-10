@@ -3,9 +3,16 @@
 **Project:** ArchFlow  
 **Repository:** `arch-flow`  
 **Document:** Product Requirements Document  
-**Version:** 1.1  
-**Status:** Draft — Product Scope Defined  
+**Version:** 1.2  
+**Status:** Draft — Core Semantics Resolved  
 **Product Type:** AI-powered Product Discovery & Architecture Workspace
+
+## Document History
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2 | 2026-12-09 | Resolved review findings: approved-only generation sources, stale propagation, generation job and proposal model, MVP scope split, C4 rendering decision, concurrency, quotas, account lifecycle, per-type templates, glossary. |
+| 1.1 | 2026-12-09 | Initial product scope defined. |
 
 ---
 
@@ -50,6 +57,19 @@ ArchFlow allows a software architect to:
 **Core product principle:**
 
 Every generated artifact must remain traceable to the exact source versions used to create it.
+
+## 1.5 Glossary
+
+| Term | Definition |
+|---|---|
+| Artifact | A logical, versioned unit of project content: an idea, a document, or a diagram. |
+| Artifact Version | An immutable snapshot of an artifact's content at a point in time. |
+| Idea Version | An artifact version of the Product Idea artifact. |
+| Source Reference | The exact artifact version IDs, plus generation parameters, used to produce a version. |
+| Stale | A derived state where at least one referenced source version has been superseded by a newer approved version of that source. |
+| Proposal | A candidate replacement version produced by regeneration, awaiting accept or reject. |
+| Generation Job | An asynchronous unit of work that invokes the LLM and produces content or a proposal. |
+| Approved | A version explicitly marked by the owner as the reviewed source of truth. |
 
 ---
 
@@ -129,6 +149,8 @@ ArchFlow provides a project-centric workspace where users can:
 - Document LLM providers and integrations.
 - Define evaluation, security, and observability requirements.
 
+The System Design template includes optional AI sections (LLM providers, retrieval design, agent workflow, evaluation, guardrails) to serve this persona.
+
 ## 3.3 Secondary Persona: Product Builder
 
 **Responsibilities:**
@@ -188,11 +210,12 @@ Users can create and manage independent project workspaces.
 
 - Create projects.
 - Update project details.
-- Archive projects.
-- Add tags.
-- Manage project ownership.
+- Archive and unarchive projects.
+- Add tags (free-form, up to 10 tags, 32 characters each).
 - Open a project workspace.
 - View recent project activity.
+
+Ownership transfer is out of scope for the single-user MVP.
 
 ### Project Information
 
@@ -206,6 +229,8 @@ Users can create and manage independent project workspaces.
 | Status | Active or archived |
 | Created At | Creation timestamp |
 | Updated At | Last update timestamp |
+
+Projects are never permanently deleted in the MVP. Archiving preserves every version; an archived project becomes read-only until it is unarchived. Deleting an account removes the account and all owned projects (§5.2).
 
 ### Default Workspace Structure
 
@@ -225,8 +250,10 @@ ArchFlow supports individual user accounts in the MVP.
 - User registration.
 - User login.
 - Secure password storage.
-- Access token management.
+- Access token management (short-lived access tokens with refresh).
 - Logout.
+- Change password.
+- Delete account (irreversible; removes the account and all owned projects).
 - Protected API endpoints.
 - Project ownership verification.
 
@@ -237,8 +264,12 @@ ArchFlow supports individual user accounts in the MVP.
 - No organization management.
 - No real-time collaboration.
 - No enterprise SSO.
+- No password reset via email.
+- No multi-factor authentication.
 
 Every project must belong to an authenticated user.
+
+Immutable version history applies for the lifetime of a project. Account deletion is the only operation that removes versions; it requires explicit confirmation and permanently deletes the account and all owned project data.
 
 ## 5.3 Product Idea Management
 
@@ -267,7 +298,7 @@ Users can capture initial product ideas using free-form text or structured templ
 - Compare versions.
 - Restore previous versions.
 - Approve an idea.
-- Generate structured content from raw notes.
+- Structure raw notes into idea sections (AI-assisted).
 
 ### Idea Lifecycle
 
@@ -281,38 +312,43 @@ An approved idea represents a reviewed source for downstream documentation and d
 
 Changes to an approved idea create a new version and require review before that version becomes approved.
 
+Only approved idea versions may be used as sources for documentation and diagram generation. Saving a draft does not affect downstream artifacts until that draft is approved.
+
+Restoring a previous version creates a new immutable version containing the restored content (for example, v4 restored from v1); it never rewrites history. Because source references point at exact version IDs, artifacts that reference v1 remain stale until they are regenerated from a newer approved version.
+
 ## 5.4 Documentation Generation
 
-Users can generate structured documentation from an approved or saved product idea.
+Users can generate structured documentation from an approved product idea.
 
 ### Supported Document Types
 
-| Document | Purpose |
+| Document | Purpose | MVP |
+|---|---|---|
+| Product Requirements Document | Define product scope and requirements | Yes |
+| Functional Specification | Describe expected system behavior | No |
+| System Design Document | Describe technical architecture | Yes |
+| Domain Model | Define business concepts and relationships | No |
+| API Specification | Describe API contracts | No |
+| Architecture Decision Record | Document architectural decisions | No |
+| Technical Overview | Explain the overall solution | No |
+
+### Document Templates
+
+All documents share common metadata: title, artifact type, source version references, generation metadata, and approval status.
+
+Each document type uses a distinct section template:
+
+| Document | Required Sections |
 |---|---|
-| Product Requirements Document | Define product scope and requirements |
-| Functional Specification | Describe expected system behavior |
-| System Design Document | Describe technical architecture |
-| Domain Model | Define business concepts and relationships |
-| API Specification | Describe API contracts |
-| Architecture Decision Record | Document architectural decisions |
-| Technical Overview | Explain the overall solution |
+| Product Requirements Document | Executive summary, problem statement, goals and non-goals, target users, functional requirements, non-functional requirements, user journeys, business rules, assumptions, constraints, risks, open questions |
+| System Design Document | Overview, architecture drivers, system components, data model, API and integration touchpoints, deployment, security, observability, risks, open questions. Optional AI sections: LLM providers, retrieval design, agent workflow, evaluation, guardrails |
+| Functional Specification | Overview, actors, use cases, functional behavior, edge cases, error handling, acceptance criteria |
+| Domain Model | Ubiquitous language, entities, value objects, aggregates, relationships, invariants |
+| API Specification | Overview, resources, operations, request and response schemas, error model, authentication, versioning |
+| Architecture Decision Record | Status, context, decision, consequences, alternatives considered |
+| Technical Overview | Solution summary, key components, technology choices, trade-offs, operational notes |
 
-### Generated Document Structure
-
-- Executive summary.
-- Problem statement.
-- Goals and non-goals.
-- Target users.
-- Functional requirements.
-- Non-functional requirements.
-- User journeys.
-- Business rules.
-- System components.
-- Data and API touchpoints.
-- Assumptions.
-- Constraints.
-- Risks.
-- Open questions.
+The MVP implements the Product Requirements Document and System Design templates only. The remaining templates are post-MVP.
 
 ### Capabilities
 
@@ -342,14 +378,31 @@ Users can generate visual diagrams from product ideas and technical documentatio
 
 ### Supported Diagram Types
 
-| Diagram | Purpose |
+| Diagram | Purpose | MVP |
+|---|---|---|
+| Context Diagram | Identify users and external systems | Yes |
+| Container Diagram | Show major application components | Yes |
+| Component Diagram | Show internal component relationships | Yes |
+| Sequence Diagram | Explain interactions over time | Yes |
+| Entity Relationship Diagram | Visualize data relationships | Yes |
+| Flowchart | Describe business and application workflows | No |
+
+### C4 Rendering Strategy
+
+Context, Container, and Component diagrams follow the C4 model conceptually, but they are rendered with Mermaid `flowchart` definitions and ArchFlow layout conventions in the MVP. Mermaid's experimental `C4Context`, `C4Container`, and `C4Component` grammars are not used, because their rendering and export behavior is not stable enough for versioned artifacts.
+
+### Diagram Source Mapping
+
+| Diagram | Allowed Sources |
 |---|---|
-| Context Diagram | Identify users and external systems |
-| Container Diagram | Show major application components |
-| Component Diagram | Show internal component relationships |
-| Sequence Diagram | Explain interactions over time |
-| Entity Relationship Diagram | Visualize data relationships |
-| Flowchart | Describe business and application workflows |
+| Context | Approved idea, PRD, System Design |
+| Container | System Design, PRD |
+| Component | System Design, Domain Model |
+| Sequence | Functional Specification, System Design, approved idea |
+| Entity Relationship Diagram | Domain Model, API Specification |
+| Flowchart (post-MVP) | Functional Specification, approved idea |
+
+Generation requests that reference an unsupported source are rejected before a Generation Job is created.
 
 ### Capabilities
 
@@ -360,6 +413,7 @@ Users can generate visual diagrams from product ideas and technical documentatio
 - Save diagram versions.
 - Compare diagram revisions.
 - Export SVG and PNG.
+- Approve diagram versions.
 - Detect stale diagrams.
 - Review proposed diagram updates.
 
@@ -371,6 +425,7 @@ MVP supports:
 - Rendered diagram previews.
 - Syntax validation.
 - Version history.
+- Server-side rendering for export and asynchronous validation using a pinned headless Mermaid renderer (`mermaid-cli`). Browser previews and exported SVG/PNG must use the same Mermaid version.
 
 A full node-based visual diagram editor using React Flow is deferred to a future release.
 
@@ -383,6 +438,12 @@ Supported Mermaid definitions include:
 - `flowchart`
 - `sequenceDiagram`
 - `erDiagram`
+
+### Diagram Lifecycle
+
+`Draft → Approved`
+
+Generated diagrams are saved as drafts. Users approve a diagram version before treating it as approved project documentation. Editing an approved diagram creates a new draft version while preserving the approved version.
 
 ## 5.6 AI Generation
 
@@ -416,6 +477,12 @@ The MVP uses one LLM provider behind a provider-independent abstraction.
 
 Users cannot configure their own API keys in the MVP.
 
+### Generation Sources and Validation
+
+Only approved artifact versions may be used as generation sources.
+
+Generated documents are validated before they are saved: required sections for the document type must be present, source-reference metadata must be attached, output length must fall within configured bounds, and the content must be valid Markdown. Generated diagrams are validated against the Mermaid grammar.
+
 ### Generation Limits
 
 Initial engineering targets:
@@ -425,26 +492,25 @@ Initial engineering targets:
 | PRD generation | ≤ 60 seconds |
 | Diagram generation | ≤ 30 seconds |
 | Input size | Configurable, initially 20,000 tokens |
+| Concurrent jobs per user | 2 |
+| Per-user generation quota | 50 jobs per day |
 | Generation cost | Track every generation |
-| Generation timeout | Configurable |
-| Retry policy | Limited retries for transient failures |
 
-These are initial targets, not guaranteed service levels. Performance and cost limits will be validated during implementation.
+These are initial targets, not guaranteed service levels. Operational limits (timeout, retries, rate limits, quotas) are configured by the operator through environment configuration; the MVP has no admin UI. Performance limits are specified in §8.1 and reliability behavior in §8.3.
 
-Long-running generation executes asynchronously.
+Cost tracking supports operator observability and product evaluation. There is no user-facing billing in the MVP.
+
+Long-running generation executes asynchronously as a Generation Job (§5.9). Clients receive status by polling; generation requests never block on a synchronous response.
 
 ## 5.7 Artifact Management
 
-Documents and diagrams are managed as project artifacts.
+Ideas, documents, and diagrams are managed as project artifacts.
 
-### Artifact Types
+### Artifact Families
 
-- Product requirements.
-- Technical documentation.
-- Architecture documentation.
-- Architecture diagrams.
-- Sequence diagrams.
-- Domain models.
+- Ideas (product idea briefs).
+- Documents (PRD, system design, functional specification, domain model, API specification, architecture decision record, technical overview).
+- Diagrams (context, container, component, sequence, entity relationship, flowchart).
 
 ### Capabilities
 
@@ -454,12 +520,17 @@ Documents and diagrams are managed as project artifacts.
 - Track artifact versions.
 - View artifact history.
 - Compare revisions.
+- Restore a previous version (creates a new version).
 - Export artifacts.
 - Maintain source relationships.
 
-### Artifact and Version Distinction
+### Artifact and Version Model
 
-An artifact represents a logical document or diagram.
+Every artifact has a stable identity, an owning project, a type, a current version pointer, and an ordered list of immutable versions.
+
+Every version records its content, the version it was created from, its source references, its generation metadata (when applicable), and its approval status.
+
+An artifact represents a logical document, idea, or diagram.
 
 An artifact version represents an immutable snapshot of that artifact.
 
@@ -469,7 +540,7 @@ For example:
 - Artifact Version: System Design v1
 - Artifact Version: System Design v2
 
-Every version retains its own content and source references.
+A manually created version has no source references and can never become stale. Every generated version retains its own source references. Editing an approved version creates a new draft version that inherits the source references of the version it was created from.
 
 ## 5.8 Version Traceability and Safe Regeneration
 
@@ -499,7 +570,9 @@ Every generated artifact version records the exact source artifact version IDs u
 
 **Rule 3: Stale Detection**
 
-When a referenced source artifact advances to a newer version, dependent artifacts are marked stale.
+An artifact version is stale when at least one approved source version referenced by it has been superseded by a newer approved version of that source. Staleness is derived from recorded source references and current approved versions; it is not an independently editable state.
+
+Saving a new draft of a source does not make dependents stale. Multi-source artifacts are stale if any one referenced source has advanced. Staleness propagates one hop at a time: an artifact that depends on a stale artifact becomes stale only after that intermediate artifact is regenerated and approved. Archived projects retain stale state but cannot be regenerated until unarchived.
 
 **Rule 4: Regeneration Proposals**
 
@@ -522,6 +595,14 @@ There is no automatic merge in the MVP.
 Accepting a proposal creates a new immutable artifact version.
 
 Rejecting a proposal preserves the existing artifact and its manual modifications.
+
+**Rule 7: Approved Sources Only**
+
+Only approved artifact versions can be used as generation sources. Generation requests that reference a draft version are rejected.
+
+**Rule 8: Immutable Base References**
+
+Every version records the version it was created from. Saves that target a version that is no longer current are rejected as conflicts, and the user is shown the newer version before retrying.
 
 ### Regeneration Lifecycle
 
@@ -546,6 +627,55 @@ A rejected proposal leaves the previous artifact version unchanged.
 11. Accepted proposals become new artifact versions.
 
 This mechanism protects user modifications without requiring complex three-way merging.
+
+## 5.9 Generation Jobs, Proposals, and History
+
+### Generation Job
+
+A Generation Job is an asynchronous unit of work that invokes the LLM.
+
+| Attribute | Description |
+|---|---|
+| ID | Unique job identifier |
+| Project ID | Owning project |
+| Artifact ID | Target artifact |
+| Job Type | Documentation, diagram, proposal regeneration, idea structuring |
+| Status | `queued`, `running`, `succeeded`, `failed`, `cancelled` |
+| Input Source Versions | Exact artifact version IDs used |
+| Prompt Version | Prompt template version |
+| Model | Provider and model identifier |
+| Token Usage | Input and output tokens |
+| Cost | Recorded generation cost |
+| Error | Failure reason and whether retry is available |
+| Cancellation | Who cancelled and when |
+| Timestamps | Queued, started, finished |
+
+Jobs are idempotent by an idempotency key. Limited automatic retries apply to transient provider failures (§8.3). Users may cancel a queued or running job. A failed, timed-out, or cancelled job produces no artifact version and no proposal.
+
+### Proposal
+
+A Proposal is a candidate replacement artifact version produced by regeneration.
+
+| Attribute | Description |
+|---|---|
+| ID | Unique proposal identifier |
+| Artifact ID | Artifact to be replaced |
+| Base Version ID | Version the proposal is generated against |
+| Proposed Content | Newly generated content |
+| Source Changes | Sources that advanced since the base version |
+| Diff | Content differences between base and proposed |
+| Generation Job ID | Job that produced the proposal |
+| Status | `open`, `accepted`, `rejected` |
+
+Accepting a proposal creates a new immutable artifact version containing the proposed content and closes the proposal. Rejecting a proposal closes it and leaves the base version unchanged. Proposals are accepted or rejected atomically; there is no partial merge. Section-level regeneration modifies the proposed content before acceptance.
+
+### Generation Status
+
+Clients receive job status by polling a per-job status endpoint, initially every 2 seconds. Failures return a user-readable message, the failing stage, and whether a retry is available. The UI must never block on a synchronous generation request.
+
+### Generation History
+
+Each project exposes a Generation History listing its jobs with job type, status, model, prompt version, duration, token usage, cost, and links to the produced version or proposal. History is retained for the lifetime of the project and is visible to the project owner only.
 
 ---
 
@@ -583,11 +713,12 @@ This mechanism protects user modifications without requiring complex three-way m
 1. User opens a project.
 2. User navigates to Product Discovery.
 3. User enters raw notes or selects a template.
-4. User completes the relevant sections.
-5. User saves the idea.
-6. System creates an immutable idea version.
-7. User reviews the idea.
-8. User approves the idea.
+4. User optionally structures the raw notes into sections with AI; the structured result is returned as an editable draft.
+5. User completes the relevant sections.
+6. User saves the idea.
+7. System creates an immutable idea version.
+8. User reviews the idea.
+9. User approves the idea.
 
 **Expected result:** An approved and versioned product idea.
 
@@ -596,12 +727,13 @@ This mechanism protects user modifications without requiring complex three-way m
 1. User opens an approved idea.
 2. User selects Generate Documentation.
 3. User chooses a document type.
-4. System analyzes the idea.
-5. AI generates structured documentation.
-6. System validates the output.
-7. System saves a new draft artifact version.
-8. User reviews and edits the result.
-9. User approves the document.
+4. System creates a Generation Job and returns immediately.
+5. System analyzes the idea and the AI generates structured documentation asynchronously.
+6. System validates the output against the document template.
+7. If validation fails, the job fails with a readable error and the user may retry.
+8. System saves a new draft artifact version and records source references and generation metadata.
+9. User reviews and edits the result.
+10. User approves the document.
 
 **Expected result:** An editable, versioned document with source references.
 
@@ -609,13 +741,15 @@ This mechanism protects user modifications without requiring complex three-way m
 
 1. User opens an approved idea or document.
 2. User selects Generate Diagrams.
-3. User selects one or more diagram types.
-4. System extracts relevant entities and relationships.
-5. AI generates Mermaid definitions.
-6. System validates the syntax.
-7. System renders a visual preview.
-8. User edits the Mermaid source.
-9. System saves a new diagram version.
+3. User selects one or more diagram types allowed by the source mapping (§5.5).
+4. System creates a Generation Job and returns immediately.
+5. System extracts relevant entities and relationships.
+6. AI generates Mermaid definitions.
+7. System validates the syntax.
+8. System renders a visual preview using the pinned headless renderer.
+9. User edits the Mermaid source.
+10. System saves a new diagram version as a draft.
+11. User approves the diagram version.
 
 **Expected result:** Editable Mermaid source with a rendered preview.
 
@@ -644,6 +778,35 @@ This mechanism protects user modifications without requiring complex three-way m
 
 **Expected result:** A portable representation of the selected artifact version.
 
+## 6.8 Compare Artifact Versions
+
+1. User opens an artifact's version history.
+2. User selects two versions, or a base version and an open proposal.
+3. System displays a line-level diff for documents and a source-level diff for diagrams.
+4. System displays the source versions used by each side.
+5. User closes the comparison, or opens the selected version or proposal.
+
+**Expected result:** A clear, read-only comparison of content and sources.
+
+## 6.9 Handle a Failed Generation
+
+1. User starts a generation job.
+2. The job fails or times out.
+3. System shows the failing stage and a readable error.
+4. System states whether a retry is available.
+5. User retries, cancels, or changes the source.
+
+**Expected result:** No partial artifact version is created, and the previous approved version remains current.
+
+## 6.10 Archive a Project
+
+1. Owner opens project settings.
+2. Owner selects Archive.
+3. System marks the project archived and read-only.
+4. Owner may unarchive it later from the dashboard.
+
+**Expected result:** Project history is preserved, and no editing or generation occurs while archived.
+
 ---
 
 # 7. Functional Requirements
@@ -655,7 +818,7 @@ This mechanism protects user modifications without requiring complex three-way m
 | FR-003 | Protect project resources | Must |
 | FR-004 | Create a project | Must |
 | FR-005 | Update project information | Must |
-| FR-006 | Archive a project | Should |
+| FR-006 | Archive and unarchive a project | Should |
 | FR-007 | Display projects dashboard | Must |
 | FR-008 | Capture product ideas | Must |
 | FR-009 | Support structured idea templates | Must |
@@ -681,6 +844,13 @@ This mechanism protects user modifications without requiring complex three-way m
 | FR-029 | Track generation costs | Should |
 | FR-030 | Approve generated documents | Must |
 | FR-031 | Configure generation limits | Must |
+| FR-032 | Structure raw notes into idea sections | Must |
+| FR-033 | Approve diagram versions | Must |
+| FR-034 | Display generation history | Must |
+| FR-035 | Cancel a generation job | Should |
+| FR-036 | Manage account settings | Should |
+| FR-037 | Reject conflicting concurrent saves | Must |
+| FR-038 | Enforce generation rate limits and quotas | Must |
 
 ---
 
@@ -688,29 +858,35 @@ This mechanism protects user modifications without requiring complex three-way m
 
 ## 8.1 Performance
 
+- Baseline assumption: one active user per project, up to 50 artifacts per project, and up to 100 versions per artifact.
 - Normal API requests should target less than 500 ms at the 95th percentile, excluding external AI processing.
-- Dashboard loading should target less than 2 seconds under normal conditions.
+- Dashboard loading should target less than 2 seconds under normal conditions (desktop, broadband).
 - PRD generation should target less than 60 seconds.
 - Diagram generation should target less than 30 seconds.
-- Long-running AI generation must execute asynchronously.
+- Server-side diagram export should target less than 5 seconds per diagram.
+- Long-running AI generation must execute asynchronously. Generation status changes should be observable within 2 seconds.
 - Users must receive generation status and error information.
 
 ## 8.2 Security
 
-- Secure authentication.
+- Secure authentication with short-lived access tokens and refresh.
 - Secure password hashing.
 - Project ownership authorization.
-- Input validation.
-- Protection against prompt injection.
-- Secure secret management.
+- Input validation on every endpoint.
+- Rate limiting on authentication and generation endpoints, plus per-user generation quotas.
+- Prompt injection protection: untrusted input is delimited, model output is schema- and template-constrained, and generated content is never executed as instructions or tool calls.
+- Secure secret management; user-supplied LLM keys are not accepted.
 - Protection of sensitive project information.
-- Audit logging for important operations.
+- Audit logging for authentication, generation, approval, proposal, and deletion operations; logs are retained for 90 days.
+- Account deletion removes account data and owned projects after explicit confirmation.
 
 ## 8.3 Reliability
 
 - Database transactions for critical operations.
-- Retry handling for transient AI provider failures.
-- Idempotent generation job handling.
+- Retry handling for transient AI provider failures, using a bounded policy.
+- Idempotent generation job handling through an idempotency key.
+- Optimistic concurrency: every saved version records its base version, and conflicting saves are rejected rather than overwritten.
+- A failed, timed-out, or cancelled job never creates a partial artifact version or proposal.
 - No silent loss of user modifications.
 - Immutable artifact version history.
 - Recovery from failed generation jobs.
@@ -733,6 +909,20 @@ This mechanism protects user modifications without requiring complex three-way m
 - Structured logging.
 - CI/CD pipelines.
 
+## 8.6 Accessibility and Usability
+
+- Target WCAG 2.1 AA for the workspace.
+- Full keyboard access to navigation, forms, version comparison, and approval actions.
+- Diagrams expose a text description alongside the rendered preview.
+- Minimum supported viewport: 1280×720; layouts remain usable at 1024 px width.
+
+## 8.7 Observability and Analytics
+
+- Structured logs for API requests, jobs, and LLM calls with correlation IDs.
+- Metrics for job duration, success rate, token usage, and cost per project.
+- Product events sufficient to compute the §10 success metrics (project creation, idea approval, generation start and finish, proposal accept or reject, export).
+- Dashboards and alerts for error rate, job failure rate, and provider latency.
+
 ---
 
 # 9. MVP Scope
@@ -744,6 +934,8 @@ The MVP must demonstrate the complete product journey while keeping implementati
 - Registration.
 - Login.
 - Logout.
+- Change password.
+- Delete account.
 - Protected API endpoints.
 - Project ownership verification.
 
@@ -752,24 +944,28 @@ The MVP must demonstrate the complete product journey while keeping implementati
 - Create project.
 - List projects.
 - View project workspace.
+- View recent project activity.
 - Update project details.
-- Archive projects.
+- Archive and unarchive projects.
 
 ## 9.3 Product Discovery
 
 - Create idea brief.
 - Edit idea brief.
 - Support structured sections.
+- Structure raw notes into sections with AI.
 - Save immutable versions.
-- Compare versions.
+- Compare versions and restore a version.
 - Approve ideas.
 
 ## 9.4 Documentation
 
 - Generate PRD.
 - Generate system design draft.
+- Validate documents against their type template.
 - Edit generated documents.
 - Save immutable versions.
+- Compare versions.
 - Approve documents.
 - Export Markdown.
 
@@ -780,10 +976,12 @@ The MVP must demonstrate the complete product journey while keeping implementati
 - Generate component diagrams.
 - Generate sequence diagrams.
 - Generate ER diagrams.
+- Enforce diagram source mappings (§5.5).
 - Edit Mermaid source.
 - Render previews.
 - Save immutable versions.
-- Export SVG and PNG.
+- Approve diagram versions.
+- Export SVG and PNG using server-side rendering.
 
 ## 9.6 AI Integration
 
@@ -791,19 +989,24 @@ The MVP must demonstrate the complete product journey while keeping implementati
 - Implement provider abstraction.
 - Generate structured outputs.
 - Validate generated content.
-- Track generation history.
+- Execute generation asynchronously as Generation Jobs.
+- Expose job status by polling.
+- Allow job cancellation.
+- Enforce rate limits and per-user quotas.
+- Display generation history.
 - Track prompt and model versions.
 - Track generation cost.
-- Execute generation asynchronously.
 
 ## 9.7 Version Management
 
 - Store source version references.
+- Restrict generation sources to approved versions.
 - Track artifact dependencies.
-- Detect stale artifacts.
+- Detect stale artifacts as derived state.
 - Generate regeneration proposals.
-- Compare proposed and existing content.
-- Accept or reject proposals.
+- Compare proposed and existing content, and compare historical versions.
+- Accept or reject proposals atomically.
+- Reject conflicting concurrent saves.
 - Preserve manual modifications.
 
 ## 9.8 MVP Exclusions
@@ -819,6 +1022,16 @@ The MVP must demonstrate the complete product journey while keeping implementati
 - GitHub synchronization.
 - Automated three-way merging.
 - Advanced billing and subscriptions.
+- Password reset via email and multi-factor authentication.
+- Purpose-built admin UI.
+- PDF and HTML export.
+- Mermaid experimental C4 grammars.
+- Partial proposal merging.
+- Localization.
+- Offline mode.
+- Native mobile applications.
+- Configurable data retention windows.
+- Bulk import.
 
 ---
 
@@ -845,6 +1058,8 @@ The MVP must demonstrate the complete product journey while keeping implementati
 | Generated documents with source references | 100% |
 | Generated outputs passing structural validation | ≥ 95% |
 
+"Minor edits" means the reviewer changes no more than 10% of lines or replaces no more than one required section. Metrics are evaluated on a fixed evaluation dataset of at least 20 ideas.
+
 ## 10.3 Productivity
 
 | Metric | Initial Target |
@@ -853,6 +1068,10 @@ The MVP must demonstrate the complete product journey while keeping implementati
 | PRD generation time | ≤ 60 seconds |
 | Diagram generation time | ≤ 30 seconds |
 | Manual documentation effort | Reduce by 50% |
+
+"Reduce manual documentation effort by 50%" is measured against a baseline capture of architects producing a comparable PRD and system design without ArchFlow (at least 5 participants, same-scope projects).
+
+"Manual changes lost during regeneration" is enforced as an automated invariant: an accepted proposal must preserve every user edit recorded since the base version, or the acceptance is blocked.
 
 These targets are initial hypotheses and should be validated through actual MVP usage and evaluation datasets.
 
@@ -872,22 +1091,22 @@ ArchFlow
 │       │
 │       ├── Product Discovery
 │       │   ├── Idea Brief
-│       │   ├── User Personas
-│       │   └── Requirements
+│       │   └── Idea Versions
 │       │
 │       ├── Documentation
 │       │   ├── PRD
-│       │   ├── Functional Specification
 │       │   ├── System Design
-│       │   ├── Domain Model
-│       │   └── ADRs
+│       │   ├── Functional Specification †
+│       │   ├── Domain Model †
+│       │   └── ADRs †
 │       │
 │       ├── Diagrams
 │       │   ├── Context
 │       │   ├── Container
 │       │   ├── Component
 │       │   ├── Sequence
-│       │   └── ERD
+│       │   ├── ERD
+│       │   └── Flowchart †
 │       │
 │       ├── Generation History
 │       │
@@ -895,6 +1114,8 @@ ArchFlow
 │
 └── Account Settings
 ```
+
+**† Post-MVP.** The MVP implements only unmarked screens. Project `Settings` covers project name, description, tags, and archive state. `Account Settings` covers password change and account deletion.
 
 ---
 
@@ -909,6 +1130,9 @@ ArchFlow
 7. **No silent overwrites:** User modifications must be preserved.
 8. **Provider independence:** Avoid coupling business logic to a single LLM provider.
 9. **Architecture first:** Maintain clear separation of concerns and modularity.
+10. **Approved sources only:** Generation reads approved versions, never drafts.
+11. **Derived staleness:** Staleness is computed from source references, not toggled by hand.
+12. **Atomic proposals:** A proposal is accepted or rejected as a whole.
 
 ---
 
@@ -919,8 +1143,8 @@ ArchFlow
 | 1 | Foundation | Working backend and frontend |
 | 2 | Authentication | User registration and authentication |
 | 3 | Project Management | Project workspace and ownership |
-| 4 | Product Discovery | Versioned ideas and source references |
-| 5 | Documentation Engine | AI-generated PRD and system design |
+| 4 | Product Discovery | Versioned ideas, approved-only source references |
+| 5 | Documentation Engine | AI-generated PRD and system design with async generation jobs |
 | 6 | Diagram Engine | Mermaid generation and rendering |
 | 7 | Version Management | Stale detection and safe regeneration |
 | 8 | Export | Markdown, SVG, PNG exports |
@@ -954,6 +1178,18 @@ The following decisions are accepted for the MVP.
 | Diagram visual editor | Deferred |
 | AI approval workflow | Required |
 | Regeneration merging | Explicit accept/reject only |
+| Generation sources | Approved artifact versions only |
+| Stale detection | Derived; propagates one hop per regenerated source |
+| C4 diagrams | Emulated with Mermaid `flowchart` conventions |
+| Diagram approval | Required |
+| Concurrent editing | Optimistic concurrency; conflicting saves rejected |
+| Generation status delivery | Polling |
+| Generation limits configuration | Operator environment configuration |
+| Per-user generation quota | Included |
+| Account deletion | Hard delete of account and owned projects |
+| Accessibility | WCAG 2.1 AA target |
+| Analytics | Product event tracking included |
+| Password reset and MFA | Deferred |
 
 ---
 
@@ -962,24 +1198,29 @@ The following decisions are accepted for the MVP.
 The MVP is considered complete when an authenticated user can:
 
 1. Register and log in.
-2. Create a project.
-3. Open the project workspace.
-4. Capture and save a product idea.
-5. View previous idea versions.
-6. Approve an idea.
-7. Generate a PRD from an approved idea.
-8. Edit and approve the PRD.
-9. Generate architecture diagrams.
-10. Edit and preview Mermaid diagrams.
-11. Export Markdown documentation.
-12. Export SVG and PNG diagrams.
-13. Maintain artifact version history.
-14. Track exact source versions used by generated artifacts.
-15. Detect stale artifacts after source changes.
-16. Generate regeneration proposals.
-17. Review differences.
-18. Accept or reject proposals.
-19. Preserve manual changes during regeneration.
+2. Change the password and delete the account.
+3. Create a project.
+4. Open the project workspace.
+5. Archive and unarchive a project.
+6. Capture and save a product idea.
+7. Structure raw notes into idea sections.
+8. View previous idea versions and compare them.
+9. Approve an idea.
+10. Generate a PRD from an approved idea.
+11. Observe generation status and handle a failed or cancelled job.
+12. Edit, validate, and approve the PRD.
+13. Generate architecture diagrams from approved sources.
+14. Edit, preview, and approve Mermaid diagrams.
+15. Export Markdown documentation.
+16. Export SVG and PNG diagrams.
+17. Maintain artifact version history.
+18. Track exact source versions used by generated artifacts.
+19. Detect stale artifacts after approved source changes.
+20. Generate regeneration proposals.
+21. Review differences between versions and proposals.
+22. Accept or reject proposals atomically.
+23. Preserve manual changes during regeneration.
+24. Review generation history, model, prompt version, and cost.
 
 **Final Product Outcome**
 
@@ -989,6 +1230,6 @@ All generated artifacts maintain traceability to their source versions, and chan
 
 ---
 
-**Document Status:** Draft — Product Scope Defined  
-**Version:** 1.1  
-**Next Step:** Domain Modeling and System Design
+**Document Status:** Draft — Core Semantics Resolved  
+**Version:** 1.2  
+**Next Step:** Domain Modeling and System Design (core semantics resolved)
