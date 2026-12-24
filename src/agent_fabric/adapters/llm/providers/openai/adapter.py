@@ -176,9 +176,7 @@ class OpenAIProviderAdapter:
             # Expected format: secrets/<provider>/<secret_name>[/version]
             parts = credential_reference_str.split("/")
             if len(parts) < 3 or parts[0] != "secrets":
-                raise ValueError(
-                    f"Invalid credential reference format: {credential_reference_str}"
-                )
+                raise ValueError(f"Invalid credential reference format: {credential_reference_str}")
 
             secret_name = "/".join(parts[1:])  # Include version if present
             provider = parts[1] if len(parts) > 1 else "openai"
@@ -225,9 +223,7 @@ class OpenAIProviderAdapter:
 
         except Exception as e:
             # Re-raise as provider authentication error
-            raise ProviderAuthenticationError(
-                f"Failed to resolve credential: {e}"
-            ) from e
+            raise ProviderAuthenticationError(f"Failed to resolve credential: {e}") from e
 
     async def _call_provider(
         self,
@@ -310,9 +306,7 @@ class OpenAIProviderAdapter:
         # Remove things that look like sk-... keys
         sanitized = re.sub(r"sk-[a-zA-Z0-9]{48}", "[REDACTED]", sanitized)
         # Remove bearer token patterns
-        sanitized = re.sub(
-            r"(?:bearer[^\n]{0,30})", "[REDACTED]", sanitized, flags=re.I
-        )
+        sanitized = re.sub(r"(?:bearer[^\n]{0,30})", "[REDACTED]", sanitized, flags=re.I)
 
         return sanitized.strip()
 

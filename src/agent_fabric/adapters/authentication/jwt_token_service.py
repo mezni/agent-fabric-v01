@@ -140,6 +140,4 @@ class JwtTokenService:
         except InvalidAccessTokenError:
             raise
         except (InvalidTokenError, ValueError, TypeError, KeyError) as exc:
-            raise InvalidAccessTokenError(
-                "Access token is invalid or expired."
-            ) from exc
+            raise InvalidAccessTokenError("Access token is invalid or expired.") from exc

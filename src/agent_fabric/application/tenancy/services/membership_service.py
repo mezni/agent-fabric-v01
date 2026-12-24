@@ -61,9 +61,7 @@ class MembershipService:
             raise Exception(f"User with id '{user_id}' not found.")
 
         # 4. Reject an existing membership
-        existing = await self._membership_repository.get_by_user_and_tenant(
-            user_id, tenant_id
-        )
+        existing = await self._membership_repository.get_by_user_and_tenant(user_id, tenant_id)
         if existing is not None:
             raise Exception("Membership already exists.")
 
@@ -87,9 +85,7 @@ class MembershipService:
         """Retrieve a membership by ID."""
         membership = await self._membership_repository.get_by_id(membership_id)
         if membership is None:
-            raise TenantNotFoundError(
-                f"Membership with id '{membership_id}' not found."
-            )
+            raise TenantNotFoundError(f"Membership with id '{membership_id}' not found.")
         return membership
 
     async def list_user_memberships(self, user_id: UUID) -> list[TenantMembership]:
@@ -104,15 +100,11 @@ class MembershipService:
         """Activate a membership."""
         membership = await self._membership_repository.get_by_id(membership_id)
         if membership is None:
-            raise TenantNotFoundError(
-                f"Membership with id '{membership_id}' not found."
-            )
+            raise TenantNotFoundError(f"Membership with id '{membership_id}' not found.")
 
         # Use domain method
         if membership.status == MembershipStatus.REVOKED:
-            raise InvalidMembershipTransitionError(
-                "A revoked membership cannot be reactivated."
-            )
+            raise InvalidMembershipTransitionError("A revoked membership cannot be reactivated.")
 
         membership.activate()
 
@@ -129,15 +121,11 @@ class MembershipService:
         """Suspend a membership."""
         membership = await self._membership_repository.get_by_id(membership_id)
         if membership is None:
-            raise TenantNotFoundError(
-                f"Membership with id '{membership_id}' not found."
-            )
+            raise TenantNotFoundError(f"Membership with id '{membership_id}' not found.")
 
         # Use domain method
         if membership.status == MembershipStatus.REVOKED:
-            raise InvalidMembershipTransitionError(
-                "A revoked membership cannot be suspended."
-            )
+            raise InvalidMembershipTransitionError("A revoked membership cannot be suspended.")
 
         membership.suspend()
 
@@ -154,9 +142,7 @@ class MembershipService:
         """Revoke a membership."""
         membership = await self._membership_repository.get_by_id(membership_id)
         if membership is None:
-            raise TenantNotFoundError(
-                f"Membership with id '{membership_id}' not found."
-            )
+            raise TenantNotFoundError(f"Membership with id '{membership_id}' not found.")
 
         # Use domain method
         membership.revoke()

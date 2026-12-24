@@ -20,9 +20,7 @@ class TestAgentName:
         for empty_name in test_cases:
             try:
                 AgentName.create(empty_name)
-                assert False, (
-                    f"Should have raised InvalidAgentNameError for: '{empty_name}'"
-                )
+                assert False, f"Should have raised InvalidAgentNameError for: '{empty_name}'"
             except InvalidAgentNameError:
                 pass  # Expected
 
@@ -31,9 +29,7 @@ class TestAgentName:
         long_name = "a" * 151
         try:
             AgentName.create(long_name)
-            assert False, (
-                "Should have raised InvalidAgentNameError for name over 150 chars"
-            )
+            assert False, "Should have raised InvalidAgentNameError for name over 150 chars"
         except InvalidAgentNameError:
             pass  # Expected
 

@@ -32,30 +32,24 @@ class AgentSlug:
 
         # Reject empty slugs
         if not slug:
-            raise InvalidAgentSlugError(
-                "Agent slug cannot be empty after trimming and lowercasing"
-            )
+            raise InvalidAgentSlugError("Agent slug cannot be empty after trimming and lowercasing")
 
         # Reject leading/trailing hyphens (already handled by pattern,
         # but explicit check for clarity)
         if slug.startswith("-") or slug.endswith("-"):
-            raise InvalidAgentSlugError(
-                "Agent slug cannot have leading or trailing hyphens"
-            )
+            raise InvalidAgentSlugError("Agent slug cannot have leading or trailing hyphens")
 
         # Validate pattern: only lowercase alphanumeric and hyphens,
         # no leading/trailing hyphens
         if not re.match(self.SLUG_PATTERN, slug):
             raise InvalidAgentSlugError(
-                f"Agent slug contains invalid characters. "
-                f"Valid pattern: {self.SLUG_PATTERN}"
+                f"Agent slug contains invalid characters. Valid pattern: {self.SLUG_PATTERN}"
             )
 
         # Enforce maximum length
         if len(slug) > self.MAX_LENGTH:
             raise InvalidAgentSlugError(
-                f"Agent slug cannot exceed {self.MAX_LENGTH} characters "
-                f"(got {len(slug)})"
+                f"Agent slug cannot exceed {self.MAX_LENGTH} characters (got {len(slug)})"
             )
 
         # Store normalized value
@@ -72,22 +66,16 @@ class AgentSlug:
         """Factory method to create an AgentSlug, normalizing and validating."""
         trimmed = slug.strip().lower()
         if not trimmed:
-            raise InvalidAgentSlugError(
-                "Agent slug cannot be empty after trimming and lowercasing"
-            )
+            raise InvalidAgentSlugError("Agent slug cannot be empty after trimming and lowercasing")
         if len(trimmed) > cls.MAX_LENGTH:
             raise InvalidAgentSlugError(
-                f"Agent slug cannot exceed {cls.MAX_LENGTH} characters "
-                f"(got {len(trimmed)})"
+                f"Agent slug cannot exceed {cls.MAX_LENGTH} characters (got {len(trimmed)})"
             )
         if trimmed.startswith("-") or trimmed.endswith("-"):
-            raise InvalidAgentSlugError(
-                "Agent slug cannot have leading or trailing hyphens"
-            )
+            raise InvalidAgentSlugError("Agent slug cannot have leading or trailing hyphens")
         if not re.match(cls.SLUG_PATTERN, trimmed):
             raise InvalidAgentSlugError(
-                f"Agent slug contains invalid characters. "
-                f"Valid pattern: {cls.SLUG_PATTERN}"
+                f"Agent slug contains invalid characters. Valid pattern: {cls.SLUG_PATTERN}"
             )
         return cls(value=trimmed)
 

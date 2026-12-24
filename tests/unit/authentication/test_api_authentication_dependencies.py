@@ -57,15 +57,13 @@ def token_service(key_paths):
 @pytest.fixture
 def app(token_service: JwtTokenService) -> Iterator[FastAPI]:
     application = FastAPI()
-    application.dependency_overrides[authentication.get_access_token_verifier] = (
-        lambda: token_service
+    application.dependency_overrides[authentication.get_access_token_verifier] = lambda: (
+        token_service
     )
 
     @application.get("/principal")
     async def principal_route(
-        principal: AuthenticatedPrincipal = Depends(
-            authentication.get_current_principal
-        ),
+        principal: AuthenticatedPrincipal = Depends(authentication.get_current_principal),
     ) -> dict[str, str]:
         return {
             "principal_id": str(principal.principal_id),
@@ -80,9 +78,7 @@ def app(token_service: JwtTokenService) -> Iterator[FastAPI]:
 
     @application.get("/service")
     async def service_route(
-        principal: AuthenticatedPrincipal = Depends(
-            authentication.get_current_service_identity
-        ),
+        principal: AuthenticatedPrincipal = Depends(authentication.get_current_service_identity),
     ) -> dict[str, str]:
         return {"principal_id": str(principal.principal_id)}
 
@@ -221,7 +217,4 @@ async def test_service_token_is_accepted_for_service_dependencies(
 
 
 def test_require_principal_type_annotates_expected_type() -> None:
-    assert (
-        authentication.require_principal_type.__annotations__["expected_type"]
-        is PrincipalType
-    )
+    assert authentication.require_principal_type.__annotations__["expected_type"] is PrincipalType

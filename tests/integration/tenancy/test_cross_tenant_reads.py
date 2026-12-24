@@ -32,9 +32,7 @@ async def test_user_b_reads_resource_b1(resource_b1, tenant_context_b):
 
 
 @pytest.mark.asyncio
-async def test_user_a_reads_resource_b1_by_id(
-    resource_b1, tenant_context_a, db_session
-):
+async def test_user_a_reads_resource_b1_by_id(resource_b1, tenant_context_a, db_session):
     """User A reads Resource B1 by ID: Not found or access denied."""
     from sqlalchemy import select
     from agent_fabric.adapters.persistence.postgres.base import Base
@@ -53,9 +51,7 @@ async def test_user_a_reads_resource_b1_by_id(
 
 
 @pytest.mark.asyncio
-async def test_user_b_reads_resource_a1_by_id(
-    resource_a1, tenant_context_b, db_session
-):
+async def test_user_b_reads_resource_a1_by_id(resource_a1, tenant_context_b, db_session):
     """User B reads Resource A1 by ID: Not found or access denied."""
     from sqlalchemy import select
     from agent_fabric.adapters.persistence.postgres.models.test_resources_a import (
@@ -83,9 +79,7 @@ async def test_user_a_lists_only_tenant_a_resources(
         TestResourceA,
     )
 
-    stmt = select(TestResourceA).where(
-        TestResourceA.tenant_id == tenant_context_a.tenant_id
-    )
+    stmt = select(TestResourceA).where(TestResourceA.tenant_id == tenant_context_a.tenant_id)
     result = await db_session.execute(stmt)
     resources = result.scalars().all()
     assert len(resources) == 2
@@ -102,9 +96,7 @@ async def test_user_b_lists_only_tenant_b_resources(
         TestResourceB,
     )
 
-    stmt = select(TestResourceB).where(
-        TestResourceB.tenant_id == tenant_context_b.tenant_id
-    )
+    stmt = select(TestResourceB).where(TestResourceB.tenant_id == tenant_context_b.tenant_id)
     result = await db_session.execute(stmt)
     resources = result.scalars().all()
     assert len(resources) == 2
@@ -121,9 +113,7 @@ async def test_user_a_searches_for_tenant_b_records_no_results(
         TestResourceB,
     )
 
-    stmt = select(TestResourceB).where(
-        TestResourceB.tenant_id == tenant_context_a.tenant_id
-    )
+    stmt = select(TestResourceB).where(TestResourceB.tenant_id == tenant_context_a.tenant_id)
     result = await db_session.execute(stmt)
     resources = result.scalars().all()
     assert len(resources) == 0
@@ -150,9 +140,7 @@ async def test_pagination_with_mixed_tenants_only_returns_current_tenant(
 
     # Page 1: User A's resources
     stmt_a = (
-        select(TestResourceA)
-        .where(TestResourceA.tenant_id == tenant_context_a.tenant_id)
-        .limit(10)
+        select(TestResourceA).where(TestResourceA.tenant_id == tenant_context_a.tenant_id).limit(10)
     )
     result_a = await db_session.execute(stmt_a)
     resources_a = result_a.scalars().all()
@@ -161,9 +149,7 @@ async def test_pagination_with_mixed_tenants_only_returns_current_tenant(
 
     # Page 2: User B's resources
     stmt_b = (
-        select(TestResourceB)
-        .where(TestResourceB.tenant_id == tenant_context_b.tenant_id)
-        .limit(10)
+        select(TestResourceB).where(TestResourceB.tenant_id == tenant_context_b.tenant_id).limit(10)
     )
     result_b = await db_session.execute(stmt_b)
     resources_b = result_b.scalars().all()

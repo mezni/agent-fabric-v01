@@ -32,9 +32,7 @@ class PostgresMembershipRepository:
         """Retrieve by membership ID."""
         from sqlalchemy.orm import selectinload
 
-        statement = select(TenantMembershipModel).where(
-            TenantMembershipModel.id == membership_id
-        )
+        statement = select(TenantMembershipModel).where(TenantMembershipModel.id == membership_id)
         result = await self.session.scalar(statement)
         if result is None:
             return None
@@ -76,9 +74,7 @@ class PostgresMembershipRepository:
     async def add(self, membership: TenantMembership) -> None:
         """Insert membership."""
         # Check for duplicate (unique constraint will enforce this)
-        existing = await self.get_by_user_and_tenant(
-            membership.user_id, membership.tenant_id
-        )
+        existing = await self.get_by_user_and_tenant(membership.user_id, membership.tenant_id)
         if existing is not None:
             raise Exception("Membership already exists")
 
@@ -98,16 +94,12 @@ class PostgresMembershipRepository:
                 membership.status == MembershipStatus.ACTIVE
                 and existing.status == MembershipStatus.REVOKED
             ):
-                raise InvalidMembershipTransitionError(
-                    "Cannot reactivate a revoked membership"
-                )
+                raise InvalidMembershipTransitionError("Cannot reactivate a revoked membership")
             if (
                 membership.status == MembershipStatus.SUSPENDED
                 and existing.status == MembershipStatus.REVOKED
             ):
-                raise InvalidMembershipTransitionError(
-                    "Cannot suspend a revoked membership"
-                )
+                raise InvalidMembershipTransitionError("Cannot suspend a revoked membership")
 
         existing.status = membership.status.value
         existing.updated_at = membership.updated_at

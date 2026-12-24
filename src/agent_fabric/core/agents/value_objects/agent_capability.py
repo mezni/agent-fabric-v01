@@ -35,8 +35,7 @@ class AgentCapability:
         # Enforce maximum length
         if len(cap) > self.MAX_LENGTH:
             raise InvalidAgentCapabilityError(
-                f"Agent capability cannot exceed {self.MAX_LENGTH} characters "
-                f"(got {len(cap)})"
+                f"Agent capability cannot exceed {self.MAX_LENGTH} characters (got {len(cap)})"
             )
 
         # Validate pattern: namespaced (e.g., "github.pull_request.read")
@@ -66,8 +65,7 @@ class AgentCapability:
             raise InvalidAgentCapabilityError("Agent capability cannot be empty")
         if len(cap) > cls.MAX_LENGTH:
             raise InvalidAgentCapabilityError(
-                f"Agent capability cannot exceed {cls.MAX_LENGTH} characters "
-                f"(got {len(cap)})"
+                f"Agent capability cannot exceed {cls.MAX_LENGTH} characters (got {len(cap)})"
             )
         if not re.match(cls.CAPABILITY_PATTERN, cap):
             raise InvalidAgentCapabilityError(

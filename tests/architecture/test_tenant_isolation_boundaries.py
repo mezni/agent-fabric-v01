@@ -79,16 +79,16 @@ class TestNoGlobalTenantContext:
 
     def test_no_module_level_tenant_global(self):
         """Check that no module-level TenantContext variable exists."""
-        filepath = PROJECT_ROOT / "src" / "agent_fabric" / "core" / "tenancy" / "entities" / "tenant.py"
+        filepath = (
+            PROJECT_ROOT / "src" / "agent_fabric" / "core" / "tenancy" / "entities" / "tenant.py"
+        )
         if filepath.is_file():
             content = filepath.read_text(encoding="utf-8")
             # Check for global mutable tenant state
             # Should not have something like "current_tenant = None" at module level
             # that could be bypassed
             globals_at_start = content.startswith("current_tenant")
-            assert not globals_at_start, (
-                "Module should not start with current_tenant global"
-            )
+            assert not globals_at_start, "Module should not start with current_tenant global"
 
 
 class TestRepositoryTenantFiltering:
@@ -113,9 +113,7 @@ class TestRepositoryTenantFiltering:
             TestResourceA,
         )
 
-        stmt = tenant_scoped_statement(
-            TestResourceA, UUID("12345678-1234-5678-1234-567812345678")
-        )
+        stmt = tenant_scoped_statement(TestResourceA, UUID("12345678-1234-5678-1234-567812345678"))
         compiled = str(stmt.compile(compile_kwargs={"literal_binds": True}))
         assert "tenant_id" in compiled
         assert "12345678123456781234567812345678" in compiled

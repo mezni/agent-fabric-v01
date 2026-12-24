@@ -78,9 +78,7 @@ async def test_publish_draft_creates_version(
 
     draft = MagicMock()
     draft.revision = 1
-    draft.configuration_json = (
-        '{"api_version":"agent-fabric/v1","agent":{"name":"Reviewer"}}'
-    )
+    draft.configuration_json = '{"api_version":"agent-fabric/v1","agent":{"name":"Reviewer"}}'
 
     repository.lock_agent = AsyncMock(return_value=agent)
     repository.get_draft = AsyncMock(return_value=draft)
@@ -168,9 +166,7 @@ async def test_publish_revalidates_configuration(
 
     draft = MagicMock()
     draft.revision = 1
-    draft.configuration_json = (
-        '{"api_version":"agent-fabric/v1","agent":{"name":"Reviewer"}}'
-    )
+    draft.configuration_json = '{"api_version":"agent-fabric/v1","agent":{"name":"Reviewer"}}'
 
     repository.lock_agent = AsyncMock(return_value=agent)
     repository.get_draft = AsyncMock(return_value=draft)

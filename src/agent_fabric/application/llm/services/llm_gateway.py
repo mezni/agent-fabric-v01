@@ -457,9 +457,7 @@ class LLMGateway:
         return CredentialAccessContext(
             execution_id=context.execution_id,
             tenant_id=context.tenant_id,
-            provider_id=UUID(provider_id)
-            if isinstance(provider_id, str)
-            else provider_id,
+            provider_id=UUID(provider_id) if isinstance(provider_id, str) else provider_id,
             actor_id=context.agent_id,
             actor_type=context.actor_type,
             correlation_id=context.correlation_id,

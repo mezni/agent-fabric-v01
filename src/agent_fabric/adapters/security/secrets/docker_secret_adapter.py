@@ -8,7 +8,9 @@ from pathlib import Path
 from agent_fabric.core.security.entities.secret_provider import SecretProvider
 from agent_fabric.core.security.value_objects.resolved_credential import ResolvedCredential
 from agent_fabric.core.security.value_objects.credential_reference import CredentialReference
-from agent_fabric.core.security.value_objects.credential_access_context import CredentialAccessContext
+from agent_fabric.core.security.value_objects.credential_access_context import (
+    CredentialAccessContext,
+)
 from agent_fabric.core.security.exceptions.secret_exceptions import (
     CredentialNotFoundError,
     CredentialProviderError,
@@ -40,7 +42,9 @@ class DockerSecretAdapter(SecretProvider):
     @classmethod
     def _filename_for(cls, secret_name: str) -> str:
         if not isinstance(secret_name, str) or not secret_name:
-            raise CredentialProviderError(message="Secret reference must not be empty", provider="docker")
+            raise CredentialProviderError(
+                message="Secret reference must not be empty", provider="docker"
+            )
 
         # Treat slash as a logical namespace separator, never as a filesystem path.
         parts = secret_name.split("/")
@@ -61,7 +65,9 @@ class DockerSecretAdapter(SecretProvider):
         try:
             candidate.relative_to(root)
         except ValueError as exc:
-            raise CredentialProviderError(message="Secret path escapes configured mount", provider="docker") from exc
+            raise CredentialProviderError(
+                message="Secret path escapes configured mount", provider="docker"
+            ) from exc
         return candidate
 
     async def read_secret(self, secret_name: str) -> str:
@@ -73,9 +79,13 @@ class DockerSecretAdapter(SecretProvider):
             try:
                 value = secret_file.read_text(encoding="utf-8").strip()
             except OSError as exc:
-                raise CredentialProviderError(message="Unable to read configured secret", provider="docker") from exc
+                raise CredentialProviderError(
+                    message="Unable to read configured secret", provider="docker"
+                ) from exc
             if not value:
-                raise CredentialProviderError(message="Configured secret is empty", provider="docker")
+                raise CredentialProviderError(
+                    message="Configured secret is empty", provider="docker"
+                )
             return value
 
         raise CredentialNotFoundError(

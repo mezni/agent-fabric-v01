@@ -22,9 +22,7 @@ class ModelRegistryRepository(Protocol):
         """Retrieve a provider by its stable provider_key."""
         ...
 
-    async def get_provider_by_id(
-        self, provider_id: UUID
-    ) -> Optional[ProviderDefinition]:
+    async def get_provider_by_id(self, provider_id: UUID) -> Optional[ProviderDefinition]:
         """Retrieve a provider by its internal ID."""
         ...
 
@@ -50,9 +48,7 @@ class ModelRegistryRepository(Protocol):
         """Persist a model definition."""
         ...
 
-    async def list_active_models(
-        self, provider_id: UUID | None = None
-    ) -> list[ModelDefinition]:
+    async def list_active_models(self, provider_id: UUID | None = None) -> list[ModelDefinition]:
         """List models, optionally filtered by provider."""
         ...
 
@@ -82,8 +78,6 @@ class ModelRegistryRepository(Protocol):
         """List logical models available to a tenant."""
         ...
 
-    async def delete_tenant_assignment(
-        self, tenant_id: UUID, logical_model_id: UUID
-    ) -> None:
+    async def delete_tenant_assignment(self, tenant_id: UUID, logical_model_id: UUID) -> None:
         """Revoke a tenant-model assignment."""
         ...

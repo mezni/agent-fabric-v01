@@ -37,9 +37,7 @@ class TestAgentSlug:
         for invalid in invalid_slugs:
             try:
                 AgentSlug.create(invalid)
-                assert False, (
-                    f"Should have raised InvalidAgentSlugError for: '{invalid}'"
-                )
+                assert False, f"Should have raised InvalidAgentSlugError for: '{invalid}'"
             except InvalidAgentSlugError:
                 pass  # Expected
 
@@ -49,9 +47,7 @@ class TestAgentSlug:
         for invalid in invalid_slugs:
             try:
                 AgentSlug.create(invalid)
-                assert False, (
-                    f"Should have raised InvalidAgentSlugError for: '{invalid}'"
-                )
+                assert False, f"Should have raised InvalidAgentSlugError for: '{invalid}'"
             except InvalidAgentSlugError:
                 pass  # Expected
 
@@ -60,9 +56,7 @@ class TestAgentSlug:
         long_slug = "a" * 121
         try:
             AgentSlug.create(long_slug)
-            assert False, (
-                "Should have raised InvalidAgentSlugError for slug over 120 chars"
-            )
+            assert False, "Should have raised InvalidAgentSlugError for slug over 120 chars"
         except InvalidAgentSlugError:
             pass  # Expected
 

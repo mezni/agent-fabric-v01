@@ -40,14 +40,10 @@ async def db_session():
         pytest.skip("TEST_DATABASE_URL is not configured.")
 
     if "agent_fabric_test" not in database_url:
-        raise RuntimeError(
-            "Integration tests require the dedicated agent_fabric_test database."
-        )
+        raise RuntimeError("Integration tests require the dedicated agent_fabric_test database.")
 
     engine = create_async_engine(database_url, pool_pre_ping=True)
-    session_factory = async_sessionmaker(
-        engine, expire_on_commit=False, autoflush=False
-    )
+    session_factory = async_sessionmaker(engine, expire_on_commit=False, autoflush=False)
 
     async with session_factory() as session:
         yield session
@@ -165,9 +161,7 @@ async def test_tenant_a_cannot_insert_record_assigned_to_tenant_b(repo, db_sessi
 
 
 @pytest.mark.asyncio
-async def test_pagination_never_returns_records_belonging_to_another_tenant(
-    repo, db_session
-):
+async def test_pagination_never_returns_records_belonging_to_another_tenant(repo, db_session):
     """Pagination never returns records belonging to another tenant."""
     from agent_fabric.core.tenancy.entities.tenant import Tenant
     from agent_fabric.core.tenancy.enums.tenant_status import TenantStatus

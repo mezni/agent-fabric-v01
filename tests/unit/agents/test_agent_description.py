@@ -29,9 +29,7 @@ class TestAgentDescription:
         long_desc = "a" * 2001
         try:
             AgentDescription.create(long_desc)
-            assert False, (
-                "Should have raised InvalidAgentDescriptionError for desc over 2000 chars"
-            )
+            assert False, "Should have raised InvalidAgentDescriptionError for desc over 2000 chars"
         except InvalidAgentDescriptionError:
             pass  # Expected
 

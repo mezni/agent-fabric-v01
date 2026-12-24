@@ -225,9 +225,7 @@ async def test_missing_tenant_rejected(service, fake_tenant_repo, fake_membershi
 
 
 @pytest.mark.asyncio
-async def test_suspended_tenant_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_suspended_tenant_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Suspended tenant → rejected."""
     # Get suspended tenant ID
     suspended_tenant_id = None
@@ -249,9 +247,7 @@ async def test_suspended_tenant_rejected(
 
 
 @pytest.mark.asyncio
-async def test_disabled_tenant_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_disabled_tenant_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Disabled tenant → rejected."""
     # Get disabled tenant ID
     disabled_tenant_id = None
@@ -273,9 +269,7 @@ async def test_disabled_tenant_rejected(
 
 
 @pytest.mark.asyncio
-async def test_missing_membership_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_missing_membership_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Missing membership → rejected."""
     # Get an active tenant
     active_tenant_id = None
@@ -311,9 +305,7 @@ async def test_missing_membership_rejected(
 
 
 @pytest.mark.asyncio
-async def test_suspended_membership_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_suspended_membership_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Suspended membership → rejected."""
     # Get an active tenant
     active_tenant_id = None
@@ -345,9 +337,7 @@ async def test_suspended_membership_rejected(
 
 
 @pytest.mark.asyncio
-async def test_revoked_membership_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_revoked_membership_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Revoked membership → rejected."""
     # Get an active tenant
     active_tenant_id = None
@@ -379,9 +369,7 @@ async def test_revoked_membership_rejected(
 
 
 @pytest.mark.asyncio
-async def test_service_identity_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_service_identity_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Service identity → rejected."""
     from agent_fabric.core.authentication.entities.authenticated_principal import (
         AuthenticatedPrincipal,
@@ -449,9 +437,7 @@ async def test_context_contains_principal_and_tenant_id(
 
 
 @pytest.mark.asyncio
-async def test_invalid_principal_type_rejected(
-    service, fake_tenant_repo, fake_membership_repo
-):
+async def test_invalid_principal_type_rejected(service, fake_tenant_repo, fake_membership_repo):
     """Wrong principal type → rejected (TenantAccessDeniedError)."""
     # Create a service principal using the factory method
     principal = AuthenticatedPrincipal.service_identity(uuid4())

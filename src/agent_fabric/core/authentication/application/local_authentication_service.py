@@ -55,9 +55,7 @@ class LocalAuthenticationService:
             existing = await self._uow.repository(User).get_by_email(email_value.value)
 
             if existing is not None:
-                raise EmailAlreadyRegisteredError(
-                    "An account with this email already exists."
-                )
+                raise EmailAlreadyRegisteredError("An account with this email already exists.")
 
             await self._uow.repository(User).add(user)
 

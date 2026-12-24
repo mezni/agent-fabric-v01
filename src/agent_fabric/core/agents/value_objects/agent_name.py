@@ -25,13 +25,10 @@ class AgentName:
     def __post_init__(self) -> None:
         trimmed = self.value.strip()
         if not trimmed:
-            raise InvalidAgentNameError(
-                "Agent name cannot be empty after trimming whitespace"
-            )
+            raise InvalidAgentNameError("Agent name cannot be empty after trimming whitespace")
         if len(trimmed) > self.MAX_LENGTH:
             raise InvalidAgentNameError(
-                f"Agent name cannot exceed {self.MAX_LENGTH} characters "
-                f"(got {len(trimmed)})"
+                f"Agent name cannot exceed {self.MAX_LENGTH} characters (got {len(trimmed)})"
             )
         # Store trimmed value
         object.__setattr__(self, "value", trimmed)
@@ -50,13 +47,10 @@ class AgentName:
         """Factory method to create an AgentName, trimming and validating."""
         trimmed = name.strip()
         if not trimmed:
-            raise InvalidAgentNameError(
-                "Agent name cannot be empty after trimming whitespace"
-            )
+            raise InvalidAgentNameError("Agent name cannot be empty after trimming whitespace")
         if len(trimmed) > cls.MAX_LENGTH:
             raise InvalidAgentNameError(
-                f"Agent name cannot exceed {cls.MAX_LENGTH} characters "
-                f"(got {len(trimmed)})"
+                f"Agent name cannot exceed {cls.MAX_LENGTH} characters (got {len(trimmed)})"
             )
         return cls(value=trimmed)
 

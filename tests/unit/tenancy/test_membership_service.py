@@ -129,9 +129,7 @@ def fake_membership_repo():
     """Provide a fresh fake membership repository for each test."""
     repo = FakeMembershipRepository()
     # Create a membership for testing
-    membership = FakeMembership(
-        id=uuid4(), tenant_id=uuid4(), user_id=uuid4(), status="active"
-    )
+    membership = FakeMembership(id=uuid4(), tenant_id=uuid4(), user_id=uuid4(), status="active")
     repo.add(membership)
     return repo
 
@@ -292,17 +290,13 @@ async def test_retrieve_membership(
     )
 
     # Get the existing membership
-    membership = await service.get_membership(
-        list(fake_membership_repo._memberships.keys())[0]
-    )
+    membership = await service.get_membership(list(fake_membership_repo._memberships.keys())[0])
     assert membership is not None
     assert membership.status == MembershipStatus.ACTIVE
 
 
 @pytest.mark.asyncio
-async def test_suspend_membership(
-    fake_tenant_repo, fake_user_repo, fake_membership_repo, fake_uow
-):
+async def test_suspend_membership(fake_tenant_repo, fake_user_repo, fake_membership_repo, fake_uow):
     """Suspend membership: Status updated."""
     service = MembershipService(
         membership_repository=fake_membership_repo,
@@ -348,9 +342,7 @@ async def test_activate_suspended_membership(
 
 
 @pytest.mark.asyncio
-async def test_revoke_membership(
-    fake_tenant_repo, fake_user_repo, fake_membership_repo, fake_uow
-):
+async def test_revoke_membership(fake_tenant_repo, fake_user_repo, fake_membership_repo, fake_uow):
     """Revoke membership: Status updated."""
     service = MembershipService(
         membership_repository=fake_membership_repo,

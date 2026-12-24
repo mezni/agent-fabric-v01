@@ -77,14 +77,7 @@ def test_tenant_context_service_has_establish():
 def test_no_pg_imports_in_core_exceptions():
     """Core should not have PostgreSQL imports in exceptions."""
     project_root = Path(__file__).resolve().parents[3]
-    source_file = (
-        project_root
-        / "src"
-        / "agent_fabric"
-        / "core"
-        / "tenancy"
-        / "exceptions.py"
-    )
+    source_file = project_root / "src" / "agent_fabric" / "core" / "tenancy" / "exceptions.py"
     content = source_file.read_text(encoding="utf-8")
 
     # Just verify the file is readable and contains expected content

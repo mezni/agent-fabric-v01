@@ -33,9 +33,7 @@ class TestAgentCapability:
         for invalid in invalid_caps:
             try:
                 AgentCapability.create(invalid)
-                assert False, (
-                    f"Should have raised InvalidAgentCapabilityError for: '{invalid}'"
-                )
+                assert False, f"Should have raised InvalidAgentCapabilityError for: '{invalid}'"
             except InvalidAgentCapabilityError:
                 pass  # Expected
 
@@ -57,9 +55,7 @@ class TestAgentCapability:
         long_cap = "a" * 201
         try:
             AgentCapability.create(long_cap)
-            assert False, (
-                "Should have raised InvalidAgentCapabilityError for cap over 200 chars"
-            )
+            assert False, "Should have raised InvalidAgentCapabilityError for cap over 200 chars"
         except InvalidAgentCapabilityError:
             pass  # Expected
 

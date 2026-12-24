@@ -27,8 +27,7 @@ class AgentDescription:
         # Accept empty descriptions
         if len(trimmed) > self.MAX_LENGTH:
             raise InvalidAgentDescriptionError(
-                f"Agent description cannot exceed {self.MAX_LENGTH} characters "
-                f"(got {len(trimmed)})"
+                f"Agent description cannot exceed {self.MAX_LENGTH} characters (got {len(trimmed)})"
             )
         # Store trimmed value (empty string is valid)
         object.__setattr__(self, "value", trimmed)
@@ -46,8 +45,7 @@ class AgentDescription:
         # Empty is valid
         if len(trimmed) > cls.MAX_LENGTH:
             raise InvalidAgentDescriptionError(
-                f"Agent description cannot exceed {cls.MAX_LENGTH} characters "
-                f"(got {len(trimmed)})"
+                f"Agent description cannot exceed {cls.MAX_LENGTH} characters (got {len(trimmed)})"
             )
         return cls(value=trimmed)
 

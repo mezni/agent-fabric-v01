@@ -118,22 +118,18 @@ class RetryPolicy:
 
         # Do not retry invalid requests
         if any(
-            keyword in error_msg
-            for keyword in ["invalid.request", "bad.request", "validation"]
+            keyword in error_msg for keyword in ["invalid.request", "bad.request", "validation"]
         ):
             return False
 
         # Do not retry authorization denials
         if any(
-            keyword in error_msg
-            for keyword in ["authorization", "not.authorized", "forbidden"]
+            keyword in error_msg for keyword in ["authorization", "not.authorized", "forbidden"]
         ):
             return False
 
         # Do not retry provider authentication failures
-        if any(
-            keyword in error_msg for keyword in ["credential", "authentication.failed"]
-        ):
+        if any(keyword in error_msg for keyword in ["credential", "authentication.failed"]):
             return False
 
         # Only retry for transient errors (connection issues, server errors)

@@ -51,19 +51,13 @@ class BudgetReservation:
         """Validate the budget reservation."""
         valid_statuses = {"pending", "confirmed", "released", "expired", " reconciled"}
         if self.status not in valid_statuses:
-            raise ValueError(
-                f"status must be one of {valid_statuses}, got {self.status}"
-            )
+            raise ValueError(f"status must be one of {valid_statuses}, got {self.status}")
 
         # Ensure timestamps are timezone-aware
         if self.reserved_at.tzinfo is None:
-            object.__setattr__(
-                self, "reserved_at", self.reserved_at.replace(tzinfo=timezone.utc)
-            )
+            object.__setattr__(self, "reserved_at", self.reserved_at.replace(tzinfo=timezone.utc))
         if self.expires_at.tzinfo is None:
-            object.__setattr__(
-                self, "expires_at", self.expires_at.replace(tzinfo=timezone.utc)
-            )
+            object.__setattr__(self, "expires_at", self.expires_at.replace(tzinfo=timezone.utc))
 
         # Reserved amount must be non-negative
         if self.reserved_amount.value < 0:

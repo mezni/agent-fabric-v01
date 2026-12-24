@@ -32,9 +32,7 @@ async def test_create_agent(
     db_session.add(agent)
     await db_session.flush()
 
-    result = await db_session.scalar(
-        select(AgentModel).where(AgentModel.id == agent.id)
-    )
+    result = await db_session.scalar(select(AgentModel).where(AgentModel.id == agent.id))
 
     assert result is not None
     assert result.tenant_id == tenant_id

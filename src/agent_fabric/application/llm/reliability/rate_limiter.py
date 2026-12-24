@@ -39,9 +39,7 @@ class RateLimiter:
         self._policy = policy
         self._lock = asyncio.Lock()
         # In-memory counters: (key) -> (reset_time, count)
-        self._counters: Dict[str, Tuple[float, int]] = defaultdict(
-            lambda: (time.time(), 0)
-        )
+        self._counters: Dict[str, Tuple[float, int]] = defaultdict(lambda: (time.time(), 0))
 
     async def check_and_acquire(
         self,
@@ -158,14 +156,9 @@ class RateLimiter:
 
         # Determine which limit to check
         if request_type == "request":
-            limit = (
-                provider_request_limit
-                or self._policy.default_provider_requests_per_minute
-            )
+            limit = provider_request_limit or self._policy.default_provider_requests_per_minute
         else:
-            limit = (
-                provider_token_limit or self._policy.default_provider_tokens_per_minute
-            )
+            limit = provider_token_limit or self._policy.default_provider_tokens_per_minute
 
         if limit <= 0:
             return None  # No limit configured

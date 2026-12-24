@@ -70,9 +70,7 @@ async def test_duplicate_membership_creation_concurrent(
     successes = [r for r in results if r[0] == "success"]
     integrity_errors = [r for r in results if r[0] == "integrity_error"]
 
-    assert len(successes) == 1, (
-        f"Expected exactly 1 success, got {len(successes)}: {successes}"
-    )
+    assert len(successes) == 1, f"Expected exactly 1 success, got {len(successes)}: {successes}"
     assert len(integrity_errors) == 1, (
         f"Expected exactly 1 integrity error, got {len(integrity_errors)}: {integrity_errors}"
     )

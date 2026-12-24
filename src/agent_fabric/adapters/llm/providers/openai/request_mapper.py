@@ -91,9 +91,7 @@ class OpenAIRequestMapper:
                 result.append({"role": "assistant", "content": msg.content})
             elif msg.role == MessageRole.TOOL:
                 # Tool messages are not enabled for MVP
-                raise ValueError(
-                    "Tool calls are not supported in the MVP OpenAI adapter"
-                )
+                raise ValueError("Tool calls are not supported in the MVP OpenAI adapter")
             else:
                 raise ValueError(f"Unsupported message role: {msg.role}")
 

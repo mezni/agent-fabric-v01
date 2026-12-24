@@ -35,9 +35,7 @@ class AuthorizationService:
         scope: AuthorizationScope,
     ) -> AuthorizationDecision:
         if principal.principal_type is PrincipalType.USER:
-            assignments = await self._repository.get_user_assignments(
-                principal.principal_id
-            )
+            assignments = await self._repository.get_user_assignments(principal.principal_id)
         elif principal.principal_type is PrincipalType.SERVICE_IDENTITY:
             assignments = await self._repository.get_service_identity_assignments(
                 principal.principal_id

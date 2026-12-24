@@ -131,9 +131,7 @@ async def test_user_cannot_use_another_users_role_assignment():
     assignment_1 = make_user_assignment(user_id_1, role)
     assignment_2 = make_user_assignment(user_id_2, role)
 
-    repository = FakeAuthorizationRepository(
-        assignments=[assignment_1], roles={role.id: role}
-    )
+    repository = FakeAuthorizationRepository(assignments=[assignment_1], roles={role.id: role})
 
     service = AuthorizationService(repository)
 
@@ -158,9 +156,7 @@ async def test_service_identity_cannot_inherit_users_role():
     role = make_role(RoleScopeType.PLATFORM, {permission})
     assignment = make_user_assignment(user_id, role)
 
-    repository = FakeAuthorizationRepository(
-        assignments=[assignment], roles={role.id: role}
-    )
+    repository = FakeAuthorizationRepository(assignments=[assignment], roles={role.id: role})
 
     service = AuthorizationService(repository)
 
@@ -228,9 +224,7 @@ async def test_tenant_role_cannot_authorize_platform_operation():
         scope_type=RoleScopeType.TENANT,
     )
 
-    repository = FakeAuthorizationRepository(
-        assignments=[assignment], roles={role.id: role}
-    )
+    repository = FakeAuthorizationRepository(assignments=[assignment], roles={role.id: role})
 
     service = AuthorizationService(repository)
 
@@ -257,9 +251,7 @@ async def test_platform_role_cannot_authorize_tenant_operations_implicitly():
         scope_type=RoleScopeType.PLATFORM,
     )
 
-    repository = FakeAuthorizationRepository(
-        assignments=[assignment], roles={role.id: role}
-    )
+    repository = FakeAuthorizationRepository(assignments=[assignment], roles={role.id: role})
 
     service = AuthorizationService(repository)
 
@@ -287,9 +279,7 @@ async def test_role_without_requested_permission_is_denied():
         scope_type=RoleScopeType.PLATFORM,
     )
 
-    repository = FakeAuthorizationRepository(
-        assignments=[assignment], roles={role.id: role}
-    )
+    repository = FakeAuthorizationRepository(assignments=[assignment], roles={role.id: role})
 
     service = AuthorizationService(repository)
 

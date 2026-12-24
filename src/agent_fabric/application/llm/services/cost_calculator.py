@@ -43,12 +43,10 @@ class CostCalculator:
             MonetaryAmount with the calculated cost and currency.
         """
         # Use Decimal arithmetic
-        input_cost = (
-            Decimal(input_tokens) * pricing.input_price_per_million
-        ) / Decimal("1000000")
-        output_cost = (
-            Decimal(output_tokens) * pricing.output_price_per_million
-        ) / Decimal("1000000")
+        input_cost = (Decimal(input_tokens) * pricing.input_price_per_million) / Decimal("1000000")
+        output_cost = (Decimal(output_tokens) * pricing.output_price_per_million) / Decimal(
+            "1000000"
+        )
         total_cost = input_cost + output_cost
 
         # Apply rounding policy

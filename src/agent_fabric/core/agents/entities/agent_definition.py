@@ -50,24 +50,18 @@ class AgentDefinition:
         if isinstance(name, AgentName):
             name_obj = name
         else:
-            name_obj = (
-                AgentName.create(name) if name else AgentName.create("unnamed-agent")
-            )
+            name_obj = AgentName.create(name) if name else AgentName.create("unnamed-agent")
         object.__setattr__(self, "name", name_obj)
         if isinstance(slug, AgentSlug):
             slug_obj = slug
         else:
-            slug_obj = (
-                AgentSlug.create(slug) if slug else AgentSlug.create("unnamed-agent")
-            )
+            slug_obj = AgentSlug.create(slug) if slug else AgentSlug.create("unnamed-agent")
         object.__setattr__(self, "slug", slug_obj)
         if isinstance(description, AgentDescription):
             desc_obj = description
         else:
             desc_obj = (
-                AgentDescription.create(description)
-                if description
-                else AgentDescription.create("")
+                AgentDescription.create(description) if description else AgentDescription.create("")
             )
         object.__setattr__(self, "description", desc_obj)
 

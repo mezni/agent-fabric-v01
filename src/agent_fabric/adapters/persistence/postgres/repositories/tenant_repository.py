@@ -46,9 +46,7 @@ class PostgresTenantRepository:
         # Check for duplicate slug before adding
         existing = await self.get_by_slug(tenant.slug)
         if existing is not None:
-            raise TenantAlreadyExistsError(
-                f"A tenant with slug '{tenant.slug}' already exists."
-            )
+            raise TenantAlreadyExistsError(f"A tenant with slug '{tenant.slug}' already exists.")
 
         orm_tenant = self._to_orm(tenant)
         self.session.add(orm_tenant)
@@ -64,9 +62,7 @@ class PostgresTenantRepository:
         existing.slug = tenant.slug.lower()
         existing.status = tenant.status.value
         existing.updated_at = (
-            datetime.now(tenant.updated_at.tzinfo)
-            if tenant.updated_at.tzinfo
-            else datetime.now()
+            datetime.now(tenant.updated_at.tzinfo) if tenant.updated_at.tzinfo else datetime.now()
         )
 
     async def list(
@@ -83,10 +79,7 @@ class PostgresTenantRepository:
             raise ValueError("limit must be between 1 and 500")
 
         statement = (
-            select(TenantModel)
-            .order_by(TenantModel.created_at.desc())
-            .offset(offset)
-            .limit(limit)
+            select(TenantModel).order_by(TenantModel.created_at.desc()).offset(offset).limit(limit)
         )
         result = await self.session.scalars(statement)
         return [self._to_domain(t) for t in result.all()]

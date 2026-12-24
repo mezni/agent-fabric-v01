@@ -60,20 +60,14 @@ class LLMUsageRecord:
             "usage_unavailable",
         }
         if self.status not in valid_statuses:
-            raise ValueError(
-                f"status must be one of {valid_statuses}, got {self.status}"
-            )
+            raise ValueError(f"status must be one of {valid_statuses}, got {self.status}")
 
         # Ensure timestamps are timezone-aware
         if self.started_at.tzinfo is None:
-            object.__setattr__(
-                self, "started_at", self.started_at.replace(tzinfo=timezone.utc)
-            )
+            object.__setattr__(self, "started_at", self.started_at.replace(tzinfo=timezone.utc))
 
         if self.completed_at is not None and self.completed_at.tzinfo is None:
-            object.__setattr__(
-                self, "completed_at", self.completed_at.replace(tzinfo=timezone.utc)
-            )
+            object.__setattr__(self, "completed_at", self.completed_at.replace(tzinfo=timezone.utc))
 
         # Token constraints
         if self.input_tokens is not None and self.input_tokens < 0:
@@ -86,9 +80,7 @@ class LLMUsageRecord:
         # If total_tokens is provided, it should equal input + output
         if self.total_tokens is not None:
             if self.input_tokens is None or self.output_tokens is None:
-                raise ValueError(
-                    "total_tokens provided but input_tokens or output_tokens is None"
-                )
+                raise ValueError("total_tokens provided but input_tokens or output_tokens is None")
             if self.total_tokens != self.input_tokens + self.output_tokens:
                 # Don't auto-correct, just note the discrepancy
                 # The raw counts should remain unchanged

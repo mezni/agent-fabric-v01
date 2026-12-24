@@ -265,9 +265,7 @@ class UsageRecorder:
         - Only actual provider invocations count as attempts.
         - Retries are counted separately from the original request.
         """
-        attempt_id = UUID(
-            int=(attempt_number << 128) | uuid4().int
-        )  # Unique attempt ID
+        attempt_id = UUID(int=(attempt_number << 128) | uuid4().int)  # Unique attempt ID
         # Generate a proper unique attempt ID
         attempt_id = uuid4()
 

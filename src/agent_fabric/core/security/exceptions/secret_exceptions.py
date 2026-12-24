@@ -66,10 +66,7 @@ class CredentialProviderError(CredentialError):
 
     def __str__(self) -> str:
         reference = f", reference: {self.reference}" if self.reference else ""
-        return (
-            f"CredentialProviderError: {self.message} "
-            f"(provider: {self.provider}{reference})"
-        )
+        return f"CredentialProviderError: {self.message} (provider: {self.provider}{reference})"
 
 
 @dataclass

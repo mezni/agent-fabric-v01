@@ -275,13 +275,9 @@ class AgentRegistryService:
                 raise AgentDraftConflictError("The draft revision is outdated.")
 
             try:
-                normalized = self._validator.validate(
-                    self._from_json(draft.configuration_json)
-                )
+                normalized = self._validator.validate(self._from_json(draft.configuration_json))
             except Exception as exc:
-                raise AgentPublicationError(
-                    "The draft configuration is invalid."
-                ) from exc
+                raise AgentPublicationError("The draft configuration is invalid.") from exc
 
             next_version = await self._repository.get_next_version_number(
                 context.tenant_id,

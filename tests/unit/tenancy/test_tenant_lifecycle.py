@@ -19,9 +19,7 @@ from agent_fabric.application.tenancy.services.tenant_service import TenantServi
 class FakeTenant:
     """Minimal fake tenant for fake repository."""
 
-    def __init__(
-        self, id, name, slug, status="active", created_at=None, updated_at=None
-    ):
+    def __init__(self, id, name, slug, status="active", created_at=None, updated_at=None):
         self.id = id
         self.name = name
         self.slug = slug

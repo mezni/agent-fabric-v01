@@ -333,9 +333,7 @@ class ModelAccessPolicyImpl:
             caps.append(ModelCapability.TOOL_CALLING)
 
         # Check for vision (if there are image messages)
-        has_vision = any(
-            getattr(msg, "content_type", None) == "image" for msg in request.messages
-        )
+        has_vision = any(getattr(msg, "content_type", None) == "image" for msg in request.messages)
         if has_vision:
             caps.append(ModelCapability.VISION)
 

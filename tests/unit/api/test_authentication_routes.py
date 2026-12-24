@@ -127,9 +127,7 @@ def test_me_requires_authentication() -> None:
 def test_me_returns_authenticated_principal() -> None:
     user_id = uuid4()
     app = create_app()
-    app.dependency_overrides[get_current_principal] = lambda: (
-        AuthenticatedPrincipal.user(user_id)
-    )
+    app.dependency_overrides[get_current_principal] = lambda: AuthenticatedPrincipal.user(user_id)
 
     response = TestClient(app).get("/api/v1/auth/me")
 

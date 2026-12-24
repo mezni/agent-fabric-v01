@@ -60,9 +60,7 @@ class OpenAIResponseMapper:
 
         # Provider and model identifiers
         provider_name = "openai"
-        provider_model_name = self._extract_provider_model_name(
-            provider_response, model
-        )
+        provider_model_name = self._extract_provider_model_name(provider_response, model)
 
         # Build and return the canonical response
         return LLMResponse(

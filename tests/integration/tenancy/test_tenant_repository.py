@@ -33,9 +33,7 @@ async def db_session(request):
         pytest.skip("TEST_DATABASE_URL is not configured.")
 
     if "agent_fabric_test" not in database_url:
-        raise RuntimeError(
-            "Integration tests require the dedicated agent_fabric_test database."
-        )
+        raise RuntimeError("Integration tests require the dedicated agent_fabric_test database.")
 
     engine = create_async_engine(
         database_url,

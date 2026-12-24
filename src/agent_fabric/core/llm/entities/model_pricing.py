@@ -53,10 +53,7 @@ class ModelPricing:
                 "effective_until",
                 self.effective_until.replace(tzinfo=timezone.utc),
             )
-        if (
-            self.effective_until is not None
-            and self.effective_from > self.effective_until
-        ):
+        if self.effective_until is not None and self.effective_from > self.effective_until:
             raise ValueError("effective_from must be before effective_until")
         if self.pricing_version < 1:
             raise ValueError("pricing_version must be >= 1")
@@ -84,12 +81,8 @@ class ModelPricing:
         Returns:
             Total cost as Decimal, rounded to 6 decimal places.
         """
-        input_cost = (Decimal(input_tokens) * self.input_price_per_million) / Decimal(
-            "1000000"
-        )
-        output_cost = (
-            Decimal(output_tokens) * self.output_price_per_million
-        ) / Decimal("1000000")
+        input_cost = (Decimal(input_tokens) * self.input_price_per_million) / Decimal("1000000")
+        output_cost = (Decimal(output_tokens) * self.output_price_per_million) / Decimal("1000000")
         total_cost = input_cost + output_cost
         # Round to 6 decimal places
         return total_cost.quantize(Decimal("0.000001"))

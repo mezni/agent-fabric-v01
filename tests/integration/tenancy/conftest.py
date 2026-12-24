@@ -51,9 +51,7 @@ def engine():
 @pytest.fixture(scope="function", autouse=True)
 async def db_session(engine) -> AsyncSession:
     """Create a fresh database session for each test function."""
-    async_session_factory = AsyncSession(
-        expire_on_commit=False, autoflush=False, bind=engine
-    )
+    async_session_factory = AsyncSession(expire_on_commit=False, autoflush=False, bind=engine)
 
     async with async_session_factory() as session:
         yield session

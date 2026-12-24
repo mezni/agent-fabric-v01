@@ -37,9 +37,7 @@ class AuthenticationResult:
                 raise ValueError("External claims require OIDC or SAML authentication.")
 
             if self.external_claims.provider.value != self.method.value:
-                raise ValueError(
-                    "Authentication method does not match external provider."
-                )
+                raise ValueError("Authentication method does not match external provider.")
 
     @classmethod
     def create(

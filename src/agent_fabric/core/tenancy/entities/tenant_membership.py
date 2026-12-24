@@ -42,18 +42,14 @@ class TenantMembership:
 
     def activate(self) -> None:
         if self.status == MembershipStatus.REVOKED:
-            raise InvalidMembershipTransitionError(
-                "A revoked membership cannot be reactivated."
-            )
+            raise InvalidMembershipTransitionError("A revoked membership cannot be reactivated.")
 
         self.status = MembershipStatus.ACTIVE
         self._touch()
 
     def suspend(self) -> None:
         if self.status == MembershipStatus.REVOKED:
-            raise InvalidMembershipTransitionError(
-                "A revoked membership cannot be suspended."
-            )
+            raise InvalidMembershipTransitionError("A revoked membership cannot be suspended.")
 
         self.status = MembershipStatus.SUSPENDED
         self._touch()

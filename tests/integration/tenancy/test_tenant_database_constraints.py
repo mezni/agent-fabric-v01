@@ -35,16 +35,12 @@ async def test_tenant_id_not_null_on_tenant_owned_tables(
     # Check TestResourceA.tenant_id column
     columns = inspector.get_columns("test_resources_a")
     tenant_id_col = [c for c in columns if c["name"] == "tenant_id"][0]
-    assert tenant_id_col["nullable"] is False, (
-        "test_resources_a.tenant_id should be NOT NULL"
-    )
+    assert tenant_id_col["nullable"] is False, "test_resources_a.tenant_id should be NOT NULL"
 
     # Check TestResourceB table
     columns_b = inspector.get_columns("test_resources_b")
     tenant_id_col_b = [c for c in columns_b if c["name"] == "tenant_id"][0]
-    assert tenant_id_col_b["nullable"] is False, (
-        "test_resources_b.tenant_id should be NOT NULL"
-    )
+    assert tenant_id_col_b["nullable"] is False, "test_resources_b.tenant_id should be NOT NULL"
 
 
 @pytest.mark.asyncio
@@ -59,18 +55,14 @@ async def test_foreign_keys_reference_correct_tenant(
     # Check TestResourceA foreign key to tenants
     fks = inspector.get_foreign_keys("test_resources_a")
     fk_a = [fk for fk in fks if fk["const_name"].startswith("fk_test_resources")][0]
-    assert fk_a["referred_table"] == "tenants", (
-        "TestResourceA should FK to tenants table"
-    )
+    assert fk_a["referred_table"] == "tenants", "TestResourceA should FK to tenants table"
     # Verify the FK column
     assert "tenant_id" in fk_a["const_columns"]
 
     # Check TestResourceB foreign key to tenants
     fks_b = inspector.get_foreign_keys("test_resources_b")
     fk_b = [fk for fk in fks_b if fk["const_name"].startswith("fk_test_resources")][0]
-    assert fk_b["referred_table"] == "tenants", (
-        "TestResourceB should FK to tenants table"
-    )
+    assert fk_b["referred_table"] == "tenants", "TestResourceB should FK to tenants table"
 
 
 @pytest.mark.asyncio

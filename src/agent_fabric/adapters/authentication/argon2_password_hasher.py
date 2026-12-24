@@ -36,9 +36,7 @@ class Argon2PasswordHasher:
             )
 
         if len(password.encode("utf-8")) > cls.MAX_PASSWORD_BYTES:
-            raise ValueError(
-                f"Password cannot exceed {cls.MAX_PASSWORD_BYTES} UTF-8 bytes."
-            )
+            raise ValueError(f"Password cannot exceed {cls.MAX_PASSWORD_BYTES} UTF-8 bytes.")
 
     def hash_password(self, password: str) -> PasswordHash:
         self._validate_password(password)

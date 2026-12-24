@@ -78,9 +78,7 @@ class YAMLJSONAgentConfigLoader:
         try:
             text = content.decode("utf-8")
         except UnicodeDecodeError as exc:
-            raise AgentConfigLoadingError(
-                "Configuration must be UTF-8 encoded"
-            ) from exc
+            raise AgentConfigLoadingError("Configuration must be UTF-8 encoded") from exc
 
         try:
             if config_format == AgentConfigFormat.JSON:
@@ -137,9 +135,7 @@ class YAMLJSONAgentConfigLoader:
                 token,
                 (yaml.tokens.AnchorToken, yaml.tokens.AliasToken),
             ):
-                raise AgentConfigLoadingError(
-                    "YAML anchors and aliases are not supported"
-                )
+                raise AgentConfigLoadingError("YAML anchors and aliases are not supported")
 
         documents = list(yaml.load_all(text, Loader=UniqueKeySafeLoader))
 

@@ -152,15 +152,13 @@ class RetryPolicy:
 
         # Do not retry invalid requests
         if any(
-            keyword in error_msg
-            for keyword in ["invalid.request", "bad.request", "validation"]
+            keyword in error_msg for keyword in ["invalid.request", "bad.request", "validation"]
         ):
             return False
 
         # Do not retry authorization denials
         if any(
-            keyword in error_msg
-            for keyword in ["authorization", "not.authorized", "forbidden"]
+            keyword in error_msg for keyword in ["authorization", "not.authorized", "forbidden"]
         ):
             return False
 
@@ -236,15 +234,11 @@ class RateLimitPolicy:
     default_tenant_requests_per_minute: int = 10
     default_tenant_tokens_per_minute: int = 1000
 
-    def get_provider_limit(
-        self, provider_id: str, default: int | None = None
-    ) -> int | None:
+    def get_provider_limit(self, provider_id: str, default: int | None = None) -> int | None:
         """Get the requests-per-minute limit for a specific provider."""
         return self.provider_requests_per_minute.get(provider_id, default)
 
-    def get_provider_token_limit(
-        self, provider_id: str, default: int | None = None
-    ) -> int | None:
+    def get_provider_token_limit(self, provider_id: str, default: int | None = None) -> int | None:
         """Get the tokens-per-minute limit for a specific provider."""
         return self.provider_tokens_per_minute.get(provider_id, default)
 
