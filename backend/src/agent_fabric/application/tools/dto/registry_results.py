@@ -7,6 +7,7 @@ from uuid import UUID
 @dataclass
 class ToolRegisteredResult:
     """Result of a tool registration operation."""
+
     tool_id: UUID
     name: str
     status: str
@@ -16,6 +17,7 @@ class ToolRegisteredResult:
 @dataclass
 class VersionPublishedResult:
     """Result of a version publication operation."""
+
     version_id: UUID
     tool_id: UUID
     version: int
@@ -26,6 +28,7 @@ class VersionPublishedResult:
 @dataclass
 class AssignmentActivatedResult:
     """Result of a tool assignment activation."""
+
     assignment_id: UUID
     tenant_id: UUID
     tool_id: UUID
@@ -35,6 +38,7 @@ class AssignmentActivatedResult:
 @dataclass
 class RequirementDeclaredResult:
     """Result of an agent tool requirement declaration."""
+
     requirement_id: UUID
     tenant_id: UUID
     agent_id: UUID
@@ -46,6 +50,7 @@ class RequirementDeclaredResult:
 @dataclass
 class PermissionGrantedResult:
     """Result of a permission grant operation."""
+
     permission_id: UUID
     tenant_id: UUID
     agent_id: UUID
@@ -57,6 +62,7 @@ class PermissionGrantedResult:
 @dataclass
 class OperationRejectedResult:
     """Result when an operation is rejected."""
+
     reason: str
     operation: str
     available_operations: tuple[str, ...]

@@ -15,14 +15,10 @@ class ToolVersionRepository(Protocol):
     async def get_by_id(self, version_id: UUID) -> ToolVersion | None:
         """Retrieve a tool version by its ID."""
 
-    async def get_published_by_tool(
-        self, tool_id: UUID
-    ) -> ToolVersion | None:
+    async def get_published_by_tool(self, tool_id: UUID) -> ToolVersion | None:
         """Retrieve the published version for a given tool."""
 
-    async def get_draft_by_tool(
-        self, tool_id: UUID
-    ) -> ToolVersion | None:
+    async def get_draft_by_tool(self, tool_id: UUID) -> ToolVersion | None:
         """Retrieve the draft version for a given tool."""
 
     async def add(self, version: ToolVersion) -> None:

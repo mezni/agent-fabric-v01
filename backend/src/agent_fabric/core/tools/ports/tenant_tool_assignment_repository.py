@@ -25,9 +25,7 @@ class TenantToolAssignmentRepository(Protocol):
     ) -> TenantToolAssignment | None:
         """Retrieve active assignment for a tenant and tool."""
 
-    async def get_for_tenant(
-        self, tenant_id: UUID
-    ) -> list[TenantToolAssignment]:
+    async def get_for_tenant(self, tenant_id: UUID) -> list[TenantToolAssignment]:
         """Retrieve all assignments for a tenant."""
 
     async def add(self, assignment: TenantToolAssignment) -> None:

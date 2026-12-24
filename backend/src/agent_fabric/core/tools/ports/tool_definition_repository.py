@@ -20,9 +20,7 @@ class ToolDefinitionRepository(Protocol):
     async def get_by_name(self, name: str) -> ToolDefinition | None:
         """Retrieve a tool definition by its logical name."""
 
-    async def get_for_tenant(
-        self, tenant_id: UUID, tool_id: UUID
-    ) -> ToolDefinition | None:
+    async def get_for_tenant(self, tenant_id: UUID, tool_id: UUID) -> ToolDefinition | None:
         """Retrieve a tool definition for a specific tenant."""
 
     async def add(self, tool: ToolDefinition) -> None:

@@ -52,14 +52,12 @@ class ToolPublicationService:
 
         if version is None or version.version != command.version:
             raise ValueError(
-                f"Version {command.version} not found as draft for tool "
-                f"{command.tool_id}"
+                f"Version {command.version} not found as draft for tool {command.tool_id}"
             )
 
         if version.status != ToolVersionStatus.DRAFT:
             raise ValueError(
-                f"Version {command.version} is not in DRAFT status "
-                f"(current: {version.status})"
+                f"Version {command.version} is not in DRAFT status (current: {version.status})"
             )
 
         # Publish the version
@@ -67,7 +65,11 @@ class ToolPublicationService:
         version.publish(published_at)
 
         # Persist the changes
-        async with self.version_repository.uow if hasattr(self.version_repository, 'uow') else nullcontext():
+        async with (
+            self.version_repository.uow
+            if hasattr(self.version_repository, "uow")
+            else nullcontext()
+        ):
             await self.version_repository.add(version)
 
         return VersionPublishedResult(

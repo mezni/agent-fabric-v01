@@ -61,8 +61,11 @@ class TenantToolAssignmentService:
         assignment.activate()
 
         # Persist
-        async with self.assignment_repository.uow if hasattr(
-                self.assignment_repository, 'uow') else nullcontext():
+        async with (
+            self.assignment_repository.uow
+            if hasattr(self.assignment_repository, "uow")
+            else nullcontext()
+        ):
             await self.assignment_repository.add(assignment)
 
         return AssignmentActivatedResult(
@@ -81,8 +84,11 @@ class TenantToolAssignmentService:
 
         assignment.suspend()
 
-        async with self.assignment_repository.uow if hasattr(
-                self.assignment_repository, 'uow') else nullcontext():
+        async with (
+            self.assignment_repository.uow
+            if hasattr(self.assignment_repository, "uow")
+            else nullcontext()
+        ):
             await self.assignment_repository.update(assignment)
 
     async def revoke_assignment(self, *, assignment_id: UUID, actor_id: UUID) -> None:
@@ -97,6 +103,9 @@ class TenantToolAssignmentService:
 
         assignment.revoke()
 
-        async with self.assignment_repository.uow if hasattr(
-                self.assignment_repository, 'uow') else nullcontext():
+        async with (
+            self.assignment_repository.uow
+            if hasattr(self.assignment_repository, "uow")
+            else nullcontext()
+        ):
             await self.assignment_repository.update(assignment)

@@ -17,17 +17,11 @@ class ToolAuthorizationPolicy(Protocol):
     async def require_tool_admin(self, *, actor_id: UUID) -> None:
         """Require that the actor has tool administration authority."""
 
-    async def can_grant_permission(
-        self, *, actor_id: UUID, tenant_id: UUID
-    ) -> bool:
+    async def can_grant_permission(self, *, actor_id: UUID, tenant_id: UUID) -> bool:
         """Check if an actor can grant permissions to a tenant."""
 
-    async def can_assign_tool(
-        self, *, actor_id: UUID, tenant_id: UUID
-    ) -> bool:
+    async def can_assign_tool(self, *, actor_id: UUID, tenant_id: UUID) -> bool:
         """Check if an actor can assign tools to a tenant."""
 
-    async def can_require_tool(
-        self, *, actor_id: UUID, tenant_id: UUID
-    ) -> bool:
+    async def can_require_tool(self, *, actor_id: UUID, tenant_id: UUID) -> bool:
         """Check if an actor can declare agent tool requirements."""

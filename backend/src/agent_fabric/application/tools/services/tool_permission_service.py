@@ -29,7 +29,9 @@ class ToolPermissionService:
     ):
         self.permission_repository = permission_repository
 
-    async def grant_permission(self, *, command: "GrantPermissionCommand") -> PermissionGrantedResult:
+    async def grant_permission(
+        self, *, command: "GrantPermissionCommand"
+    ) -> PermissionGrantedResult:
         """Grant a tool permission.
 
         Before granting:
@@ -63,8 +65,11 @@ class ToolPermissionService:
         )
 
         # Persist
-        async with self.permission_repository.uow if hasattr(
-                self.permission_repository, 'uow') else nullcontext():
+        async with (
+            self.permission_repository.uow
+            if hasattr(self.permission_repository, "uow")
+            else nullcontext()
+        ):
             await self.permission_repository.add(permission)
 
         return PermissionGrantedResult(
@@ -90,7 +95,9 @@ class ToolPermissionService:
         # at the repository level by setting revoked_at
         raise NotImplementedError("Revocation handled at repository level")
 
-    def check_operation(self, *, permission_id: UUID, operation: str, now: datetime | None = None) -> bool:
+    def check_operation(
+        self, *, permission_id: UUID, operation: str, now: datetime | None = None
+    ) -> bool:
         """Check if a permission allows a specific operation.
 
         Args:

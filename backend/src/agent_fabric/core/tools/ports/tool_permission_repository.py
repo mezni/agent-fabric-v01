@@ -17,14 +17,10 @@ class ToolPermissionRepository(Protocol):
     async def get_by_id(self, permission_id: UUID) -> ToolPermission | None:
         """Retrieve a tool permission by its ID."""
 
-    async def get_for_tenant(
-        self, tenant_id: UUID
-    ) -> list[ToolPermission]:
+    async def get_for_tenant(self, tenant_id: UUID) -> list[ToolPermission]:
         """Retrieve all permissions for a tenant."""
 
-    async def get_for_agent(
-        self, tenant_id: UUID, agent_id: UUID
-    ) -> list[ToolPermission]:
+    async def get_for_agent(self, tenant_id: UUID, agent_id: UUID) -> list[ToolPermission]:
         """Retrieve all permissions for a given agent and tenant."""
 
     async def add(self, permission: ToolPermission) -> None:

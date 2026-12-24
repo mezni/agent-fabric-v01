@@ -56,9 +56,7 @@ class ToolVersionService:
         # with the same number; this is enforced at the domain level
         existing = await self.version_repository.get_published_by_tool(tool_id)
         if existing is not None and existing.version == version:
-            raise ValueError(
-                f"Version {version} already exists for tool {tool_id}"
-            )
+            raise ValueError(f"Version {version} already exists for tool {tool_id}")
 
         version_entity = ToolVersion(
             id=UUID(),

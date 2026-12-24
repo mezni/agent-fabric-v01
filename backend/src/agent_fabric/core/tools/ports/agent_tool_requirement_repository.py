@@ -18,9 +18,7 @@ class AgentToolRequirementRepository(Protocol):
     async def get_by_id(self, requirement_id: UUID) -> AgentToolRequirement | None:
         """Retrieve an agent tool requirement by its ID."""
 
-    async def get_for_agent(
-        self, tenant_id: UUID, agent_id: UUID
-    ) -> list[AgentToolRequirement]:
+    async def get_for_agent(self, tenant_id: UUID, agent_id: UUID) -> list[AgentToolRequirement]:
         """Retrieve all requirements for a given agent."""
 
     async def add(self, requirement: AgentToolRequirement) -> None:

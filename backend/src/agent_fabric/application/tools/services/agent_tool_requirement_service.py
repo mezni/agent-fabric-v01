@@ -29,7 +29,9 @@ class AgentToolRequirementService:
     ):
         self.requirement_repository = requirement_repository
 
-    async def declare_requirement(self, *, command: "RequireToolCommand") -> RequirementDeclaredResult:
+    async def declare_requirement(
+        self, *, command: "RequireToolCommand"
+    ) -> RequirementDeclaredResult:
         """Declare an agent tool requirement.
 
         Before adding a requirement:
@@ -60,8 +62,11 @@ class AgentToolRequirementService:
         )
 
         # Persist
-        async with self.requirement_repository.uow if hasattr(
-                self.requirement_repository, 'uow') else nullcontext():
+        async with (
+            self.requirement_repository.uow
+            if hasattr(self.requirement_repository, "uow")
+            else nullcontext()
+        ):
             await self.requirement_repository.add(requirement)
 
         return RequirementDeclaredResult(

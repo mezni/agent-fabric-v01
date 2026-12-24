@@ -31,7 +31,9 @@ class UnauthorizedError(ToolRegistryError):
     def __init__(self, operation: str, reason: str | None = None) -> None:
         self.operation = operation
         self.reason = reason
-        super().__init__(f"Unauthorized to {operation}: {reason}" if reason else f"Unauthorized to {operation}")
+        super().__init__(
+            f"Unauthorized to {operation}: {reason}" if reason else f"Unauthorized to {operation}"
+        )
 
 
 class VersionNotDraftError(ToolRegistryError):
@@ -40,9 +42,7 @@ class VersionNotDraftError(ToolRegistryError):
     def __init__(self, version_status: str, expected: str = "DRAFT") -> None:
         self.version_status = version_status
         self.expected = expected
-        super().__init__(
-            f"Version is '{version_status}', expected '{expected}'"
-        )
+        super().__init__(f"Version is '{version_status}', expected '{expected}'")
 
 
 class PermissionAlreadyRevokedError(ToolRegistryError):
@@ -99,7 +99,4 @@ class UnknownOperationError(ToolRegistryError):
     def __init__(self, operation: str, available: tuple[str, ...]) -> None:
         self.operation = operation
         self.available = available
-        super().__init__(
-            f"Operation '{operation}' is unknown. "
-            f"Available: {available}"
-        )
+        super().__init__(f"Operation '{operation}' is unknown. Available: {available}")
